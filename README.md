@@ -4,7 +4,7 @@ When a doc comment can be read in two ways, which reading do the tests check?
 
 This project has three parts:
 
-1. a small benchmark of 24 TypeScript functions from a food-ordering app, 16 with a doc comment that allows two readings and 8 with the same comment made precise;
+1. a small benchmark of 24 TypeScript functions written in the style of a food-ordering app, 16 with a doc comment that allows two readings and 8 with the same comment made precise;
 2. an experiment: a language model writes Vitest tests for each function, and the tests are run against both readings;
 3. a checker: it finds the phrase with two readings, shows an input where the readings give different results, confirms this by running both versions, and reports whether the tests decide between them.
 
