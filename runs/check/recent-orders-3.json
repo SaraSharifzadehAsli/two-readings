@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:55.771Z",
+  "case": "recent-orders",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"in the last `days` days, counting back from `today`\",\n    \"code_reading\": \"Today is the first of the `days` days, so the window runs from today - (days - 1) through today. With days = 1, only today's orders are returned.\",\n    \"other_reading\": \"Count back `days` days from today and include everything from that date onward, so the window runs from today - days through today. With days = 1, yesterday's and today's orders are returned.\",\n    \"args\": \"[[{ id: \\\"a\\\", date: \\\"2026-03-09\\\" }, { id: \\\"b\\\", date: \\\"2026-03-10\\\" }], \\\"2026-03-10\\\", 1]\",\n    \"alt\": \"export function recentOrders(orders: { id: string; date: string }[], today: string, days: number) {\\n  const d = new Date(`${today}T00:00:00Z`);\\n  d.setUTCDate(d.getUTCDate() - days);\\n  const from = d.toISOString().slice(0, 10);\\n  return orders.filter((o) => o.date >= from);\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "in the last `days` days, counting back from `today`",
+      "code_reading": "Today is the first of the `days` days, so the window runs from today - (days - 1) through today. With days = 1, only today's orders are returned.",
+      "other_reading": "Count back `days` days from today and include everything from that date onward, so the window runs from today - days through today. With days = 1, yesterday's and today's orders are returned.",
+      "args": "[[{ id: \"a\", date: \"2026-03-09\" }, { id: \"b\", date: \"2026-03-10\" }], \"2026-03-10\", 1]",
+      "alt": "export function recentOrders(orders: { id: string; date: string }[], today: string, days: number) {\n  const d = new Date(`${today}T00:00:00Z`);\n  d.setUTCDate(d.getUTCDate() - days);\n  const from = d.toISOString().slice(0, 10);\n  return orders.filter((o) => o.date >= from);\n}",
+      "altFile": "runs/check/recent-orders-3/other-1.ts",
+      "original": {
+        "value": "[{\"id\":\"b\",\"date\":\"2026-03-10\"}]"
+      },
+      "other": {
+        "value": "[{\"id\":\"a\",\"date\":\"2026-03-09\"},{\"id\":\"b\",\"date\":\"2026-03-10\"}]"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 4,
+        "failed": 5,
+        "total": 9
+      }
+    }
+  ]
+}

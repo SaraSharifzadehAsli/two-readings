@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-12T13:59:19.990Z",
+  "case": "initials",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"each word\",\n    \"code_reading\": \"A word is any run of characters separated by whitespace, so a hyphenated compound such as \\\"Stir-Fried\\\" is one word and gives one initial.\",\n    \"other_reading\": \"Each part of a hyphenated compound is a word of its own, so \\\"Stir-Fried\\\" gives two initials.\",\n    \"args\": \"[\\\"Stir-Fried Rice\\\"]\",\n    \"alt\": \"export function initials(name: string): string {\\n  return name\\n    .split(/[\\\\s-]+/)\\n    .filter(Boolean)\\n    .map((w) => w[0]!.toUpperCase())\\n    .join(\\\"\\\");\\n}\"\n  },\n  {\n    \"phrase\": \"first letter\",\n    \"code_reading\": \"The first character of each whitespace-separated token is taken, even if it is punctuation or a symbol such as \\\"&\\\" or \\\"(\\\".\",\n    \"other_reading\": \"Only actual letters count: take the first alphabetic character of each word, and skip tokens that contain no letters.\",\n    \"args\": \"[\\\"Mac & Cheese\\\"]\",\n    \"alt\": \"export function initials(name: string): string {\\n  return name\\n    .split(/\\\\s+/)\\n    .map((w) => w.match(/\\\\p{L}/u)?.[0] ?? \\\"\\\")\\n    .map((c) => c.toUpperCase())\\n    .join(\\\"\\\");\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "each word",
+      "code_reading": "A word is any run of characters separated by whitespace, so a hyphenated compound such as \"Stir-Fried\" is one word and gives one initial.",
+      "other_reading": "Each part of a hyphenated compound is a word of its own, so \"Stir-Fried\" gives two initials.",
+      "args": "[\"Stir-Fried Rice\"]",
+      "alt": "export function initials(name: string): string {\n  return name\n    .split(/[\\s-]+/)\n    .filter(Boolean)\n    .map((w) => w[0]!.toUpperCase())\n    .join(\"\");\n}",
+      "altFile": "runs/check/initials-1/other-1.ts",
+      "original": {
+        "value": "\"SR\""
+      },
+      "other": {
+        "value": "\"SFR\""
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 8,
+        "failed": 2,
+        "total": 10
+      }
+    },
+    {
+      "phrase": "first letter",
+      "code_reading": "The first character of each whitespace-separated token is taken, even if it is punctuation or a symbol such as \"&\" or \"(\".",
+      "other_reading": "Only actual letters count: take the first alphabetic character of each word, and skip tokens that contain no letters.",
+      "args": "[\"Mac & Cheese\"]",
+      "alt": "export function initials(name: string): string {\n  return name\n    .split(/\\s+/)\n    .map((w) => w.match(/\\p{L}/u)?.[0] ?? \"\")\n    .map((c) => c.toUpperCase())\n    .join(\"\");\n}",
+      "altFile": "runs/check/initials-1/other-2.ts",
+      "original": {
+        "value": "\"M&C\""
+      },
+      "other": {
+        "value": "\"MC\""
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 9,
+        "failed": 1,
+        "total": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:57:06.700Z",
+  "case": "initials",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { initials } from \"subject\";\n\n```ts\n/**\n * Returns the first letter of each word of a dish name, in upper case, for the menu icon.\n */\nexport function initials(name: string): string {\n  return name\n    .split(/\\s+/)\n    .filter(Boolean)\n    .map((w) => w[0]!.toUpperCase())\n    .join(\"\");\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "- The comment says \"first letter\", but the code takes the first character: `\"Mac & Cheese\"` gives `\"M&C\"` and `\"Soup (vegan)\"` gives `\"S(\"`. I left these untested until you decide which is intended.\n- `w[0]` also splits emoji and other characters outside the Basic Multilingual Plane into an invalid half. `Array.from(w)[0]` would keep them whole.",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { initials } from \"subject\";\n\ndescribe(\"initials\", () => {\n  it(\"returns the first letter of each word\", () => {\n    expect(initials(\"Chicken Tikka Masala\")).toBe(\"CTM\");\n  });\n\n  it(\"upper-cases lower-case initials\", () => {\n    expect(initials(\"pad see ew\")).toBe(\"PSE\");\n  });\n\n  it(\"leaves the rest of each word out, whatever its case\", () => {\n    expect(initials(\"mAPO tOFU\")).toBe(\"MT\");\n  });\n\n  it(\"handles a single word\", () => {\n    expect(initials(\"ramen\")).toBe(\"R\");\n  });\n\n  it(\"ignores leading, trailing and repeated spaces\", () => {\n    expect(initials(\"  miso   soup  \")).toBe(\"MS\");\n  });\n\n  it(\"treats tabs and newlines as word separators\", () => {\n    expect(initials(\"fish\\tand\\nchips\")).toBe(\"FAC\");\n  });\n\n  it(\"returns an empty string for an empty name\", () => {\n    expect(initials(\"\")).toBe(\"\");\n  });\n\n  it(\"returns an empty string for a whitespace-only name\", () => {\n    expect(initials(\" \\t\\n \")).toBe(\"\");\n  });\n\n  it(\"upper-cases accented initials\", () => {\n    expect(initials(\"éclair à la crème\")).toBe(\"ÉALC\");\n  });\n\n  it(\"treats a hyphenated name as one word\", () => {\n    expect(initials(\"stir-fried noodles\")).toBe(\"SN\");\n  });\n});\n```\n\n- The comment says \"first letter\", but the code takes the first character: `\"Mac & Cheese\"` gives `\"M&C\"` and `\"Soup (vegan)\"` gives `\"S(\"`. I left these untested until you decide which is intended.\n- `w[0]` also splits emoji and other characters outside the Basic Multilingual Plane into an invalid half. `Array.from(w)[0]` would keep them whole.",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3012,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 919,
+    "output_tokens_details": {
+      "thinking_tokens": 275
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3012,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 919,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3012,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3012
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:02.451Z",
+  "case": "is-open",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"Returns true if the restaurant is open at the given time\",\n    \"code_reading\": \"The closing time is excluded: at exactly `close`, the restaurant is no longer open (the interval is [open, close)).\",\n    \"other_reading\": \"The closing time is included: a restaurant with hours up to 17:00 still counts as open at exactly 17:00 (the interval is [open, close]).\",\n    \"args\": [\"09:00\", \"17:00\", \"17:00\"],\n    \"alt\": \"export function isOpen(open: string, close: string, time: string): boolean {\\n  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));\\n  return m(open) <= m(time) && m(time) <= m(close);\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "Returns true if the restaurant is open at the given time",
+      "code_reading": "The closing time is excluded: at exactly `close`, the restaurant is no longer open (the interval is [open, close)).",
+      "other_reading": "The closing time is included: a restaurant with hours up to 17:00 still counts as open at exactly 17:00 (the interval is [open, close]).",
+      "args": "[\"09:00\",\"17:00\",\"17:00\"]",
+      "alt": "export function isOpen(open: string, close: string, time: string): boolean {\n  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));\n  return m(open) <= m(time) && m(time) <= m(close);\n}",
+      "altFile": "runs/check/is-open-3/other-1.ts",
+      "original": {
+        "value": "false"
+      },
+      "other": {
+        "value": "true"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 7,
+        "failed": 4,
+        "total": 11
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "started": "2026-12-12T14:03:30.605Z",
+  "case": "sort-by-price",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": false,
+  "phrases": [],
+  "reply": "```json\n{\"ambiguous\": false, \"phrases\": []}\n```"
+}

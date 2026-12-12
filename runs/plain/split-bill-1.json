@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-12T14:02:56.161Z",
+  "case": "split-bill",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "evenly"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"evenly\"]}\n```"
+}

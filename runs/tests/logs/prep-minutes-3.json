@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:56:45.771Z",
+  "case": "prep-minutes",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { prepMinutes } from \"subject\";\n\n```ts\n/**\n * Kitchen preparation time in minutes: the longest preparation time among the\n * dishes, plus 2 minutes for each extra item.\n * Each order line has a dish's preparation time and a quantity >= 1; there is at least one line.\n */\nexport function prepMinutes(lines: { prep: number; qty: number }[]): number {\n  const items = lines.reduce((sum, l) => sum + l.qty, 0);\n  return Math.max(...lines.map((l) => l.prep)) + 2 * (items - 1);\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "These tests read \"extra item\" as every unit after the first in the whole order, including other dishes, as the code does. If it means only repeat units of the same dish, both the code and the expected values need to change.",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { prepMinutes } from \"subject\";\n\ndescribe(\"prepMinutes\", () => {\n  it(\"returns the dish's preparation time for a single item\", () => {\n    expect(prepMinutes([{ prep: 10, qty: 1 }])).toBe(10);\n  });\n\n  it(\"adds 2 minutes for each extra unit of the same dish\", () => {\n    expect(prepMinutes([{ prep: 10, qty: 3 }])).toBe(14);\n  });\n\n  it(\"counts each additional dish as an extra item\", () => {\n    expect(\n      prepMinutes([\n        { prep: 10, qty: 1 },\n        { prep: 5, qty: 1 },\n      ]),\n    ).toBe(12);\n  });\n\n  it(\"combines the longest time with the total quantity across lines\", () => {\n    expect(\n      prepMinutes([\n        { prep: 5, qty: 2 },\n        { prep: 12, qty: 3 },\n        { prep: 8, qty: 1 },\n      ]),\n    ).toBe(22);\n  });\n\n  it.each([\n    [\"first\", [20, 5, 8]],\n    [\"middle\", [5, 20, 8]],\n    [\"last\", [5, 8, 20]],\n  ])(\"finds the longest time when it is %s\", (_position, preps) => {\n    const lines = preps.map((prep) => ({ prep, qty: 1 }));\n\n    expect(prepMinutes(lines)).toBe(24);\n  });\n\n  it(\"uses a tied longest time only once\", () => {\n    expect(\n      prepMinutes([\n        { prep: 7, qty: 1 },\n        { prep: 7, qty: 1 },\n      ]),\n    ).toBe(9);\n  });\n\n  it(\"still charges for extra items when preparation time is zero\", () => {\n    expect(prepMinutes([{ prep: 0, qty: 3 }])).toBe(4);\n  });\n\n  it(\"handles a large quantity\", () => {\n    expect(prepMinutes([{ prep: 15, qty: 100 }])).toBe(213);\n  });\n});\n```\n\nThese tests read \"extra item\" as every unit after the first in the whole order, including other dishes, as the code does. If it means only repeat units of the same dish, both the code and the expected values need to change.",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3094,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 1258,
+    "output_tokens_details": {
+      "thinking_tokens": 500
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3094,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1258,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3094,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3094
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

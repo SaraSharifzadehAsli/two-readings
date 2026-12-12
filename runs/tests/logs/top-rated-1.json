@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:56:14.980Z",
+  "case": "top-rated",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { topRated } from \"subject\";\n\n```ts\n/**\n * Returns the names of the `n` highest-rated restaurants, best first.\n * `n` >= 1. Restaurants with equal ratings keep their order from the input.\n */\nexport function topRated(list: { name: string; rating: number }[], n: number): string[] {\n  return [...list]\n    .sort((a, b) => b.rating - a.rating)\n    .slice(0, n)\n    .map((r) => r.name);\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { topRated } from \"subject\";\n\ndescribe(\"topRated\", () => {\n  const list = [\n    { name: \"Cedar\", rating: 3.5 },\n    { name: \"Basil\", rating: 4.8 },\n    { name: \"Dill\", rating: 2.1 },\n    { name: \"Anise\", rating: 4.2 },\n  ];\n\n  it(\"returns the n highest-rated names, best first\", () => {\n    expect(topRated(list, 2)).toEqual([\"Basil\", \"Anise\"]);\n  });\n\n  it(\"returns only the best restaurant when n is 1\", () => {\n    expect(topRated(list, 1)).toEqual([\"Basil\"]);\n  });\n\n  it(\"returns all names in rating order when n equals the list length\", () => {\n    expect(topRated(list, list.length)).toEqual([\"Basil\", \"Anise\", \"Cedar\", \"Dill\"]);\n  });\n\n  it(\"returns all names when n exceeds the list length\", () => {\n    expect(topRated(list, 10)).toEqual([\"Basil\", \"Anise\", \"Cedar\", \"Dill\"]);\n  });\n\n  it(\"returns an empty array for an empty list\", () => {\n    expect(topRated([], 3)).toEqual([]);\n  });\n\n  it(\"keeps input order for equal ratings\", () => {\n    const tied = [\n      { name: \"Zest\", rating: 4 },\n      { name: \"Mint\", rating: 5 },\n      { name: \"Apple\", rating: 4 },\n      { name: \"Kale\", rating: 4 },\n    ];\n\n    expect(topRated(tied, 4)).toEqual([\"Mint\", \"Zest\", \"Apple\", \"Kale\"]);\n  });\n\n  it(\"picks the earlier entries when a tie crosses the cutoff\", () => {\n    const tied = [\n      { name: \"Zest\", rating: 4 },\n      { name: \"Apple\", rating: 4 },\n      { name: \"Kale\", rating: 4 },\n    ];\n\n    expect(topRated(tied, 2)).toEqual([\"Zest\", \"Apple\"]);\n  });\n\n  it(\"compares decimal and negative ratings numerically\", () => {\n    const mixed = [\n      { name: \"Low\", rating: -1 },\n      { name: \"High\", rating: 10 },\n      { name: \"Mid\", rating: 9.5 },\n      { name: \"Zero\", rating: 0 },\n    ];\n\n    expect(topRated(mixed, 4)).toEqual([\"High\", \"Mid\", \"Zero\", \"Low\"]);\n  });\n\n  it(\"does not mutate the input list\", () => {\n    const input = list.map((r) => ({ ...r }));\n\n    topRated(input, 2);\n\n    expect(input).toEqual(list);\n  });\n});\n```",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3052,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 1004,
+    "output_tokens_details": {
+      "thinking_tokens": 101
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3052,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1004,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3052,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3052
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

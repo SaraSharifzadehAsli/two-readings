@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-12T13:59:20.566Z",
+  "case": "initials",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"first letter\",\n    \"code_reading\": \"The first character of each whitespace-separated token, even if it is punctuation, a symbol or a digit. \\\"Mac & Cheese\\\" gives \\\"M&C\\\".\",\n    \"other_reading\": \"The first alphabetic letter of each word. Punctuation, symbols and digits are skipped, and a token with no letters adds nothing. \\\"Mac & Cheese\\\" gives \\\"MC\\\".\",\n    \"args\": \"[\\\"Mac & Cheese\\\"]\",\n    \"alt\": \"export function initials(name: string): string {\\n  return name\\n    .split(/\\\\s+/)\\n    .map((w) => w.match(/\\\\p{L}/u)?.[0] ?? \\\"\\\")\\n    .map((c) => c.toUpperCase())\\n    .join(\\\"\\\");\\n}\"\n  },\n  {\n    \"phrase\": \"each word\",\n    \"code_reading\": \"Words are separated only by whitespace, so a hyphenated compound is one word. \\\"Stir-Fried Rice\\\" gives \\\"SR\\\".\",\n    \"other_reading\": \"Each part of a hyphenated compound is its own word. \\\"Stir-Fried Rice\\\" gives \\\"SFR\\\".\",\n    \"args\": \"[\\\"Stir-Fried Rice\\\"]\",\n    \"alt\": \"export function initials(name: string): string {\\n  return name\\n    .split(/[\\\\s\\\\-]+/)\\n    .filter(Boolean)\\n    .map((w) => w[0]!.toUpperCase())\\n    .join(\\\"\\\");\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "first letter",
+      "code_reading": "The first character of each whitespace-separated token, even if it is punctuation, a symbol or a digit. \"Mac & Cheese\" gives \"M&C\".",
+      "other_reading": "The first alphabetic letter of each word. Punctuation, symbols and digits are skipped, and a token with no letters adds nothing. \"Mac & Cheese\" gives \"MC\".",
+      "args": "[\"Mac & Cheese\"]",
+      "alt": "export function initials(name: string): string {\n  return name\n    .split(/\\s+/)\n    .map((w) => w.match(/\\p{L}/u)?.[0] ?? \"\")\n    .map((c) => c.toUpperCase())\n    .join(\"\");\n}",
+      "altFile": "runs/check/initials-2/other-1.ts",
+      "original": {
+        "value": "\"M&C\""
+      },
+      "other": {
+        "value": "\"MC\""
+      },
+      "status": "undecided",
+      "tests": {
+        "loaded": true,
+        "passed": 10,
+        "failed": 0,
+        "total": 10
+      }
+    },
+    {
+      "phrase": "each word",
+      "code_reading": "Words are separated only by whitespace, so a hyphenated compound is one word. \"Stir-Fried Rice\" gives \"SR\".",
+      "other_reading": "Each part of a hyphenated compound is its own word. \"Stir-Fried Rice\" gives \"SFR\".",
+      "args": "[\"Stir-Fried Rice\"]",
+      "alt": "export function initials(name: string): string {\n  return name\n    .split(/[\\s\\-]+/)\n    .filter(Boolean)\n    .map((w) => w[0]!.toUpperCase())\n    .join(\"\");\n}",
+      "altFile": "runs/check/initials-2/other-2.ts",
+      "original": {
+        "value": "\"SR\""
+      },
+      "other": {
+        "value": "\"SFR\""
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 9,
+        "failed": 1,
+        "total": 10
+      }
+    }
+  ]
+}

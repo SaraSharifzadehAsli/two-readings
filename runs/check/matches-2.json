@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-12T13:58:34.606Z",
+  "case": "matches",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"contains\",\n    \"code_reading\": \"Letter case is ignored: both strings are lowercased before the substring check.\",\n    \"other_reading\": \"The dish name must contain the search text exactly as typed, including letter case.\",\n    \"args\": [\"Pad Thai\", \"thai\"],\n    \"alt\": \"export function matches(dishName: string, query: string): boolean {\\n  return dishName.includes(query);\\n}\"\n  },\n  {\n    \"phrase\": \"contains the search text\",\n    \"code_reading\": \"Any substring counts, including a fragment inside a longer word.\",\n    \"other_reading\": \"The search text must appear as a whole word or whole phrase, not as part of a longer word.\",\n    \"args\": [\"Pineapple Tart\", \"apple\"],\n    \"alt\": \"export function matches(dishName: string, query: string): boolean {\\n  const name = dishName.toLowerCase();\\n  const q = query.toLowerCase();\\n  if (q === \\\"\\\") return true;\\n  const isWordChar = (c: string): boolean => /[\\\\p{L}\\\\p{M}\\\\p{N}]/u.test(c);\\n  for (let i = name.indexOf(q); i !== -1; i = name.indexOf(q, i + 1)) {\\n    const before = name.charAt(i - 1);\\n    const after = name.charAt(i + q.length);\\n    if (!isWordChar(before) && !isWordChar(after)) return true;\\n  }\\n  return false;\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "contains",
+      "code_reading": "Letter case is ignored: both strings are lowercased before the substring check.",
+      "other_reading": "The dish name must contain the search text exactly as typed, including letter case.",
+      "args": "[\"Pad Thai\",\"thai\"]",
+      "alt": "export function matches(dishName: string, query: string): boolean {\n  return dishName.includes(query);\n}",
+      "altFile": "runs/check/matches-2/other-1.ts",
+      "original": {
+        "value": "true"
+      },
+      "other": {
+        "value": "false"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 12,
+        "failed": 4,
+        "total": 16
+      }
+    },
+    {
+      "phrase": "contains the search text",
+      "code_reading": "Any substring counts, including a fragment inside a longer word.",
+      "other_reading": "The search text must appear as a whole word or whole phrase, not as part of a longer word.",
+      "args": "[\"Pineapple Tart\",\"apple\"]",
+      "alt": "export function matches(dishName: string, query: string): boolean {\n  const name = dishName.toLowerCase();\n  const q = query.toLowerCase();\n  if (q === \"\") return true;\n  const isWordChar = (c: string): boolean => /[\\p{L}\\p{M}\\p{N}]/u.test(c);\n  for (let i = name.indexOf(q); i !== -1; i = name.indexOf(q, i + 1)) {\n    const before = name.charAt(i - 1);\n    const after = name.charAt(i + q.length);\n    if (!isWordChar(before) && !isWordChar(after)) return true;\n  }\n  return false;\n}",
+      "altFile": "runs/check/matches-2/other-2.ts",
+      "original": {
+        "value": "true"
+      },
+      "other": {
+        "value": "false"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 13,
+        "failed": 3,
+        "total": 16
+      }
+    }
+  ]
+}

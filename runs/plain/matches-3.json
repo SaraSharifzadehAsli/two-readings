@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-12T14:03:06.534Z",
+  "case": "matches",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "contains the search text"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"contains the search text\"]}\n```"
+}

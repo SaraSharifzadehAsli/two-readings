@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:57.093Z",
+  "case": "prep-minutes",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"each extra item\",\n    \"code_reading\": \"An item is a single unit, so every unit beyond the first adds 2 minutes, including repeat quantities of the same dish (total quantity minus 1).\",\n    \"other_reading\": \"An item is an order line (a dish on the order), so every line beyond the first adds 2 minutes, whatever its quantity.\",\n    \"args\": \"[[{ prep: 10, qty: 3 }]]\",\n    \"alt\": \"export function prepMinutes(lines: { prep: number; qty: number }[]): number {\\n  return Math.max(...lines.map((l) => l.prep)) + 2 * (lines.length - 1);\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "each extra item",
+      "code_reading": "An item is a single unit, so every unit beyond the first adds 2 minutes, including repeat quantities of the same dish (total quantity minus 1).",
+      "other_reading": "An item is an order line (a dish on the order), so every line beyond the first adds 2 minutes, whatever its quantity.",
+      "args": "[[{ prep: 10, qty: 3 }]]",
+      "alt": "export function prepMinutes(lines: { prep: number; qty: number }[]): number {\n  return Math.max(...lines.map((l) => l.prep)) + 2 * (lines.length - 1);\n}",
+      "altFile": "runs/check/prep-minutes-3/other-1.ts",
+      "original": {
+        "value": "14"
+      },
+      "other": {
+        "value": "10"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 6,
+        "failed": 4,
+        "total": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:54:50.250Z",
+  "case": "is-open",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { isOpen } from \"subject\";\n\n```ts\n/**\n * Returns true if the restaurant is open at the given time.\n * All times are \"HH:MM\" strings on the same day; opening hours never cross midnight.\n */\nexport function isOpen(open: string, close: string, time: string): boolean {\n  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));\n  return m(open) <= m(time) && m(time) < m(close);\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "The tests treat the closing time itself as closed, as the code does. The doc comment doesn't specify this, so consider stating it there.",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { isOpen } from \"subject\";\n\ndescribe(\"isOpen\", () => {\n  it.each([\n    [\"before opening\", \"08:00\", false],\n    [\"one minute before opening\", \"08:59\", false],\n    [\"exactly at opening\", \"09:00\", true],\n    [\"one minute after opening\", \"09:01\", true],\n    [\"midway through the day\", \"13:00\", true],\n    [\"one minute before closing\", \"16:59\", true],\n    [\"exactly at closing\", \"17:00\", false],\n    [\"one minute after closing\", \"17:01\", false],\n    [\"late at night\", \"23:00\", false],\n  ])(\"handles %s (%s)\", (_label, time, expected) => {\n    expect(isOpen(\"09:00\", \"17:00\", time)).toBe(expected);\n  });\n\n  it.each([\n    [\"09:30\", \"17:45\", \"09:29\", false],\n    [\"09:30\", \"17:45\", \"09:30\", true],\n    [\"09:30\", \"17:45\", \"17:44\", true],\n    [\"09:30\", \"17:45\", \"17:45\", false],\n  ])(\"respects minutes: open %s, close %s, time %s\", (open, close, time, expected) => {\n    expect(isOpen(open, close, time)).toBe(expected);\n  });\n\n  it.each([\n    [\"00:00\", true],\n    [\"23:58\", true],\n    [\"23:59\", false],\n  ])(\"handles the limits of the day at %s\", (time, expected) => {\n    expect(isOpen(\"00:00\", \"23:59\", time)).toBe(expected);\n  });\n\n  it(\"is never open when opening and closing times are equal\", () => {\n    expect(isOpen(\"12:00\", \"12:00\", \"11:59\")).toBe(false);\n    expect(isOpen(\"12:00\", \"12:00\", \"12:00\")).toBe(false);\n    expect(isOpen(\"12:00\", \"12:00\", \"12:01\")).toBe(false);\n  });\n});\n```\n\nThe tests treat the closing time itself as closed, as the code does. The doc comment doesn't specify this, so consider stating it there.",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3057,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 834,
+    "output_tokens_details": {
+      "thinking_tokens": 165
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3057,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 834,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3057,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3057
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

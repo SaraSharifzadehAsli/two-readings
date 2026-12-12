@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-12T14:02:51.935Z",
+  "case": "coupon-valid",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "valid until its expiry date"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"valid until its expiry date\"]}\n```"
+}

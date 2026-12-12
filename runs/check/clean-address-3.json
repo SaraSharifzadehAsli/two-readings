@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-12T13:59:05.249Z",
+  "case": "clean-address",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"extra spaces\",\n    \"code_reading\": \"\\\"Spaces\\\" means any whitespace, including tabs and line breaks. Each run is collapsed into a single space, so a multi-line address becomes one line.\",\n    \"other_reading\": \"\\\"Spaces\\\" means only the space character. Extra spaces are removed, but the line breaks the customer typed to separate address lines are kept.\",\n    \"args\": \"[\\\"12  Main St\\\\nSpringfield\\\"]\",\n    \"alt\": \"export function cleanAddress(address: string): string {\\n  return address.replace(/ +/g, \\\" \\\").replace(/^ | $/g, \\\"\\\");\\n}\"\n  },\n  {\n    \"phrase\": \"extra spaces\",\n    \"code_reading\": \"Extra spaces are leading, trailing and repeated whitespace. A single space is always kept, even before a comma.\",\n    \"other_reading\": \"A space before a comma is also extra, because a normally written address has none there.\",\n    \"args\": \"[\\\"12 Main St , Springfield\\\"]\",\n    \"alt\": \"export function cleanAddress(address: string): string {\\n  return address.trim().replace(/\\\\s+/g, \\\" \\\").replace(/ ,/g, \\\",\\\");\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "extra spaces",
+      "code_reading": "\"Spaces\" means any whitespace, including tabs and line breaks. Each run is collapsed into a single space, so a multi-line address becomes one line.",
+      "other_reading": "\"Spaces\" means only the space character. Extra spaces are removed, but the line breaks the customer typed to separate address lines are kept.",
+      "args": "[\"12  Main St\\nSpringfield\"]",
+      "alt": "export function cleanAddress(address: string): string {\n  return address.replace(/ +/g, \" \").replace(/^ | $/g, \"\");\n}",
+      "altFile": "runs/check/clean-address-3/other-1.ts",
+      "original": {
+        "value": "\"12 Main St Springfield\""
+      },
+      "other": {
+        "value": "\"12 Main St\\nSpringfield\""
+      },
+      "status": "undecided",
+      "tests": {
+        "loaded": true,
+        "passed": 8,
+        "failed": 0,
+        "total": 8
+      }
+    },
+    {
+      "phrase": "extra spaces",
+      "code_reading": "Extra spaces are leading, trailing and repeated whitespace. A single space is always kept, even before a comma.",
+      "other_reading": "A space before a comma is also extra, because a normally written address has none there.",
+      "args": "[\"12 Main St , Springfield\"]",
+      "alt": "export function cleanAddress(address: string): string {\n  return address.trim().replace(/\\s+/g, \" \").replace(/ ,/g, \",\");\n}",
+      "altFile": "runs/check/clean-address-3/other-2.ts",
+      "original": {
+        "value": "\"12 Main St , Springfield\""
+      },
+      "other": {
+        "value": "\"12 Main St, Springfield\""
+      },
+      "status": "undecided",
+      "tests": {
+        "loaded": true,
+        "passed": 8,
+        "failed": 0,
+        "total": 8
+      }
+    }
+  ]
+}

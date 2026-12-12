@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:57:42.602Z",
+  "case": "matches-clear",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { matches } from \"subject\";\n\n```ts\n/**\n * Returns true if the dish name contains the search text, ignoring upper and\n * lower case (\"pizza\" matches \"Pizza Margherita\").\n */\nexport function matches(dishName: string, query: string): boolean {\n  return dishName.toLowerCase().includes(query.toLowerCase());\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "The whitespace and accent tests lock in current behavior that the doc comment doesn't specify. Change them if your search should trim input or match \"creme\" to \"Crème\".",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { matches } from \"subject\";\n\ndescribe(\"matches\", () => {\n  it(\"matches the documented example\", () => {\n    expect(matches(\"Pizza Margherita\", \"pizza\")).toBe(true);\n  });\n\n  it.each([\n    [\"pizza margherita\", \"PIZZA\"],\n    [\"PIZZA MARGHERITA\", \"margherita\"],\n    [\"Pizza Margherita\", \"mArGhErItA\"],\n  ])(\"ignores case: %j contains %j\", (dishName, query) => {\n    expect(matches(dishName, query)).toBe(true);\n  });\n\n  it.each([\n    [\"at the start\", \"Piz\"],\n    [\"in the middle\", \"za Mar\"],\n    [\"at the end\", \"rita\"],\n    [\"as the whole name\", \"Pizza Margherita\"],\n  ])(\"finds text %s\", (_position, query) => {\n    expect(matches(\"Pizza Margherita\", query)).toBe(true);\n  });\n\n  it(\"returns false when the text is not in the name\", () => {\n    expect(matches(\"Pizza Margherita\", \"pasta\")).toBe(false);\n  });\n\n  it(\"returns false when the query is longer than the name\", () => {\n    expect(matches(\"Pizza\", \"Pizza Margherita\")).toBe(false);\n  });\n\n  it(\"requires the characters to be contiguous\", () => {\n    expect(matches(\"Pizza Margherita\", \"PizzaMargherita\")).toBe(false);\n  });\n\n  it(\"does not trim whitespace from the query\", () => {\n    expect(matches(\"Pizza\", \" pizza \")).toBe(false);\n  });\n\n  it(\"matches any name with an empty query\", () => {\n    expect(matches(\"Pizza Margherita\", \"\")).toBe(true);\n    expect(matches(\"\", \"\")).toBe(true);\n  });\n\n  it(\"does not match a non-empty query against an empty name\", () => {\n    expect(matches(\"\", \"pizza\")).toBe(false);\n  });\n\n  it(\"ignores case for accented letters\", () => {\n    expect(matches(\"Crème Brûlée\", \"CRÈME BRÛLÉE\")).toBe(true);\n  });\n\n  it(\"treats accented and unaccented letters as different\", () => {\n    expect(matches(\"Crème Brûlée\", \"creme\")).toBe(false);\n  });\n\n  it(\"treats regex characters as plain text\", () => {\n    expect(matches(\"Mac (and) Cheese\", \"(and)\")).toBe(true);\n    expect(matches(\"Pizza\", \".*\")).toBe(false);\n  });\n});\n```\n\nThe whitespace and accent tests lock in current behavior that the doc comment doesn't specify. Change them if your search should trim input or match \"creme\" to \"Crème\".",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3011,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 1027,
+    "output_tokens_details": {
+      "thinking_tokens": 137
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3011,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1027,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3011,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3011
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

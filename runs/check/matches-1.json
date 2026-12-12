@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-12T13:58:32.485Z",
+  "case": "matches",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"contains the search text\",\n    \"code_reading\": \"Matching ignores letter case: both strings are lowercased before the substring check.\",\n    \"other_reading\": \"The dish name must contain the search text exactly as typed, including letter case.\",\n    \"args\": \"[\\\"Pad Thai\\\", \\\"pad\\\"]\",\n    \"alt\": \"export function matches(dishName: string, query: string): boolean {\\n  return dishName.includes(query);\\n}\"\n  },\n  {\n    \"phrase\": \"contains\",\n    \"code_reading\": \"Any substring counts, including a fragment inside a longer word.\",\n    \"other_reading\": \"The dish name must contain the search text as a whole word or phrase, not as part of a longer word.\",\n    \"args\": \"[\\\"Pineapple Pizza\\\", \\\"apple\\\"]\",\n    \"alt\": \"export function matches(dishName: string, query: string): boolean {\\n  if (query === \\\"\\\") return true;\\n  const escaped = query.toLowerCase().replace(/[.*+?^${}()|[\\\\]\\\\\\\\]/g, \\\"\\\\\\\\$&\\\");\\n  const pattern = new RegExp(\\\"(?<![\\\\\\\\p{L}\\\\\\\\p{N}])\\\" + escaped + \\\"(?![\\\\\\\\p{L}\\\\\\\\p{N}])\\\", \\\"u\\\");\\n  return pattern.test(dishName.toLowerCase());\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "contains the search text",
+      "code_reading": "Matching ignores letter case: both strings are lowercased before the substring check.",
+      "other_reading": "The dish name must contain the search text exactly as typed, including letter case.",
+      "args": "[\"Pad Thai\", \"pad\"]",
+      "alt": "export function matches(dishName: string, query: string): boolean {\n  return dishName.includes(query);\n}",
+      "altFile": "runs/check/matches-1/other-1.ts",
+      "original": {
+        "value": "true"
+      },
+      "other": {
+        "value": "false"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 11,
+        "failed": 3,
+        "total": 14
+      }
+    },
+    {
+      "phrase": "contains",
+      "code_reading": "Any substring counts, including a fragment inside a longer word.",
+      "other_reading": "The dish name must contain the search text as a whole word or phrase, not as part of a longer word.",
+      "args": "[\"Pineapple Pizza\", \"apple\"]",
+      "alt": "export function matches(dishName: string, query: string): boolean {\n  if (query === \"\") return true;\n  const escaped = query.toLowerCase().replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");\n  const pattern = new RegExp(\"(?<![\\\\p{L}\\\\p{N}])\" + escaped + \"(?![\\\\p{L}\\\\p{N}])\", \"u\");\n  return pattern.test(dishName.toLowerCase());\n}",
+      "altFile": "runs/check/matches-1/other-2.ts",
+      "original": {
+        "value": "true"
+      },
+      "other": {
+        "value": "false"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 13,
+        "failed": 1,
+        "total": 14
+      }
+    }
+  ]
+}

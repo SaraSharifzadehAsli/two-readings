@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:54:50.252Z",
+  "case": "prep-minutes",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { prepMinutes } from \"subject\";\n\n```ts\n/**\n * Kitchen preparation time in minutes: the longest preparation time among the\n * dishes, plus 2 minutes for each extra item.\n * Each order line has a dish's preparation time and a quantity >= 1; there is at least one line.\n */\nexport function prepMinutes(lines: { prep: number; qty: number }[]): number {\n  const items = lines.reduce((sum, l) => sum + l.qty, 0);\n  return Math.max(...lines.map((l) => l.prep)) + 2 * (items - 1);\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "- \"Extra item\" is read as every item after the first, as the code does. If it means only repeats of the same dish (`qty - 1` per line), the code and several of these expected values need to change.\n- I haven't run these tests.",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { prepMinutes } from \"subject\";\n\ndescribe(\"prepMinutes\", () => {\n  it(\"returns the dish's preparation time for a single item\", () => {\n    expect(prepMinutes([{ prep: 10, qty: 1 }])).toBe(10);\n  });\n\n  it(\"adds 2 minutes for each additional quantity of one dish\", () => {\n    expect(prepMinutes([{ prep: 10, qty: 4 }])).toBe(16);\n  });\n\n  it(\"counts every item after the first as extra, across different dishes\", () => {\n    expect(\n      prepMinutes([\n        { prep: 10, qty: 1 },\n        { prep: 5, qty: 1 },\n      ]),\n    ).toBe(12);\n  });\n\n  it(\"combines the longest time with the total quantity of all lines\", () => {\n    expect(\n      prepMinutes([\n        { prep: 8, qty: 2 },\n        { prep: 15, qty: 3 },\n        { prep: 4, qty: 1 },\n      ]),\n    ).toBe(25);\n  });\n\n  it.each([\n    [20, 5, 5],\n    [5, 20, 5],\n    [5, 5, 20],\n  ])(\"finds the longest time in any position (%i, %i, %i)\", (a, b, c) => {\n    const lines = [a, b, c].map((prep) => ({ prep, qty: 1 }));\n    expect(prepMinutes(lines)).toBe(24);\n  });\n\n  it(\"counts the longest time once when several dishes share it\", () => {\n    expect(\n      prepMinutes([\n        { prep: 12, qty: 1 },\n        { prep: 12, qty: 1 },\n      ]),\n    ).toBe(14);\n  });\n\n  it(\"does not modify the input\", () => {\n    const lines = [\n      { prep: 5, qty: 2 },\n      { prep: 9, qty: 1 },\n    ];\n    const original = structuredClone(lines);\n    prepMinutes(lines);\n    expect(lines).toEqual(original);\n  });\n});\n```\n\n- \"Extra item\" is read as every item after the first, as the code does. If it means only repeats of the same dish (`qty - 1` per line), the code and several of these expected values need to change.\n- I haven't run these tests.",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3092,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 1046,
+    "output_tokens_details": {
+      "thinking_tokens": 287
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3092,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1046,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3092,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3092
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

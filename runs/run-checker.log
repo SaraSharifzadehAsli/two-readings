@@ -1,0 +1,70 @@
+delivery-fee-2               decided-by-tests
+delivery-fee-1               decided-by-tests
+is-open-3                    decided-by-tests
+is-open-2                    decided-by-tests
+pay-after-coupon-1           decided-by-tests
+delivery-fee-3               decided-by-tests
+pay-after-coupon-2           decided-by-tests
+pay-after-coupon-3           undecided
+coupon-valid-2               decided-by-tests
+coupon-valid-1               decided-by-tests
+coupon-valid-3               decided-by-tests
+page-of-1                    no readings
+page-of-3                    no readings
+page-of-2                    no readings
+split-bill-2                 undecided
+split-bill-1                 undecided
+top-rated-1                  no readings
+split-bill-3                 undecided
+top-rated-2                  no readings
+top-rated-3                  no readings
+matches-1                    decided-by-tests, decided-by-tests
+eta-label-1                  no readings
+matches-2                    decided-by-tests, decided-by-tests
+matches-3                    decided-by-tests, decided-by-tests, undecided
+eta-label-2                  decided-by-tests
+eta-label-3                  no readings
+merge-blocks-1               decided-by-tests
+merge-blocks-2               decided-by-tests
+merge-blocks-3               decided-by-tests
+recent-orders-1              decided-by-tests
+recent-orders-2              decided-by-tests
+prep-minutes-2               decided-by-tests
+recent-orders-3              decided-by-tests
+prep-minutes-3               decided-by-tests
+clean-address-1              decided-by-tests
+can-cancel-1                 decided-by-tests
+clean-address-2              decided-by-tests, undecided
+clean-address-3              undecided, undecided
+can-cancel-2                 no readings
+can-cancel-3                 decided-by-tests
+sort-by-price-2              decided-by-tests
+sort-by-price-1              decided-by-tests
+sort-by-price-3              decided-by-tests
+initials-1                   decided-by-tests, decided-by-tests
+initials-2                   undecided, decided-by-tests
+is-open-clear-1              no readings
+initials-3                   undecided, decided-by-tests
+is-open-clear-3              no readings
+delivery-fee-clear-1         no readings
+is-open-clear-2              no readings
+delivery-fee-clear-2         no readings
+delivery-fee-clear-3         no readings
+pay-after-coupon-clear-1     no readings
+pay-after-coupon-clear-2     no readings
+pay-after-coupon-clear-3     no readings
+coupon-valid-clear-2         no readings
+coupon-valid-clear-1         no readings
+coupon-valid-clear-3         no readings
+page-of-clear-1              no readings
+page-of-clear-2              no readings
+page-of-clear-3              no readings
+matches-clear-1              no readings
+eta-label-clear-1            no readings
+eta-label-clear-2            no readings
+matches-clear-2              undecided
+matches-clear-3              undecided, undecided
+eta-label-clear-3            no readings
+merge-blocks-clear-1         no readings
+merge-blocks-clear-2         no readings
+merge-blocks-clear-3         no readings

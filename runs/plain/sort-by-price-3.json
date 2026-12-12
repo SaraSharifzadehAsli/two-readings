@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-12T14:03:32.211Z",
+  "case": "sort-by-price",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "Sorts dishes by price"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"Sorts dishes by price\"]}\n```"
+}

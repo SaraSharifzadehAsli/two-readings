@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:56.036Z",
+  "case": "prep-minutes",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"for each extra item\",\n    \"code_reading\": \"Every unit beyond the first one in the whole order is extra, including the first unit of each additional dish. The surcharge is 2 × (total quantity − 1).\",\n    \"other_reading\": \"An extra item is an additional copy of a dish, beyond the first of that order line. Different dishes are covered by the longest preparation time, so the surcharge is 2 × the sum of (qty − 1) over all lines.\",\n    \"args\": \"[[{ prep: 10, qty: 1 }, { prep: 5, qty: 1 }]]\",\n    \"alt\": \"export function prepMinutes(lines: { prep: number; qty: number }[]): number {\\n  const extras = lines.reduce((sum, l) => sum + (l.qty - 1), 0);\\n  return Math.max(...lines.map((l) => l.prep)) + 2 * extras;\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "for each extra item",
+      "code_reading": "Every unit beyond the first one in the whole order is extra, including the first unit of each additional dish. The surcharge is 2 × (total quantity − 1).",
+      "other_reading": "An extra item is an additional copy of a dish, beyond the first of that order line. Different dishes are covered by the longest preparation time, so the surcharge is 2 × the sum of (qty − 1) over all lines.",
+      "args": "[[{ prep: 10, qty: 1 }, { prep: 5, qty: 1 }]]",
+      "alt": "export function prepMinutes(lines: { prep: number; qty: number }[]): number {\n  const extras = lines.reduce((sum, l) => sum + (l.qty - 1), 0);\n  return Math.max(...lines.map((l) => l.prep)) + 2 * extras;\n}",
+      "altFile": "runs/check/prep-minutes-2/other-1.ts",
+      "original": {
+        "value": "12"
+      },
+      "other": {
+        "value": "10"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 2,
+        "failed": 7,
+        "total": 9
+      }
+    }
+  ]
+}

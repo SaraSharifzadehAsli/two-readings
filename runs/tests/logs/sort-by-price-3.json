@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:57:06.352Z",
+  "case": "sort-by-price",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { sortByPrice } from \"subject\";\n\n```ts\n/**\n * Sorts dishes by price. Returns a new array; dishes with the same price keep their order.\n */\nexport function sortByPrice(dishes: { name: string; price: number }[]) {\n  return [...dishes].sort((a, b) => a.price - b.price);\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { sortByPrice } from \"subject\";\n\ndescribe(\"sortByPrice\", () => {\n  it(\"sorts dishes by price in ascending order\", () => {\n    const dishes = [\n      { name: \"Steak\", price: 25 },\n      { name: \"Soup\", price: 6 },\n      { name: \"Pasta\", price: 14 },\n    ];\n\n    expect(sortByPrice(dishes)).toEqual([\n      { name: \"Soup\", price: 6 },\n      { name: \"Pasta\", price: 14 },\n      { name: \"Steak\", price: 25 },\n    ]);\n  });\n\n  it(\"compares prices numerically, including decimals\", () => {\n    const dishes = [\n      { name: \"A\", price: 100 },\n      { name: \"B\", price: 9.5 },\n      { name: \"C\", price: 9.05 },\n      { name: \"D\", price: 20 },\n    ];\n\n    expect(sortByPrice(dishes).map((d) => d.price)).toEqual([9.05, 9.5, 20, 100]);\n  });\n\n  it(\"keeps the original order of dishes with the same price\", () => {\n    const dishes = [\n      { name: \"Waffles\", price: 10 },\n      { name: \"Toast\", price: 5 },\n      { name: \"Pancakes\", price: 10 },\n      { name: \"Bagel\", price: 5 },\n      { name: \"Crepes\", price: 10 },\n    ];\n\n    expect(sortByPrice(dishes).map((d) => d.name)).toEqual([\n      \"Toast\",\n      \"Bagel\",\n      \"Waffles\",\n      \"Pancakes\",\n      \"Crepes\",\n    ]);\n  });\n\n  it(\"returns a new array without mutating the input\", () => {\n    const dishes = [\n      { name: \"Steak\", price: 25 },\n      { name: \"Soup\", price: 6 },\n    ];\n\n    const result = sortByPrice(dishes);\n\n    expect(result).not.toBe(dishes);\n    expect(dishes).toEqual([\n      { name: \"Steak\", price: 25 },\n      { name: \"Soup\", price: 6 },\n    ]);\n  });\n\n  it(\"returns a new array even when the input is already sorted\", () => {\n    const dishes = [\n      { name: \"Soup\", price: 6 },\n      { name: \"Steak\", price: 25 },\n    ];\n\n    const result = sortByPrice(dishes);\n\n    expect(result).not.toBe(dishes);\n    expect(result).toEqual(dishes);\n  });\n\n  it(\"returns a new empty array for empty input\", () => {\n    const dishes: { name: string; price: number }[] = [];\n\n    const result = sortByPrice(dishes);\n\n    expect(result).toEqual([]);\n    expect(result).not.toBe(dishes);\n  });\n\n  it(\"handles a single dish\", () => {\n    expect(sortByPrice([{ name: \"Soup\", price: 6 }])).toEqual([\n      { name: \"Soup\", price: 6 },\n    ]);\n  });\n});\n```",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3006,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 1014,
+    "output_tokens_details": {
+      "thinking_tokens": 28
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3006,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1014,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3006,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3006
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

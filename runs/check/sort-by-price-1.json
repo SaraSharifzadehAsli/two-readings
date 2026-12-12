@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:59:13.928Z",
+  "case": "sort-by-price",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"Sorts dishes by price\",\n    \"code_reading\": \"Ascending order: the cheapest dish comes first.\",\n    \"other_reading\": \"Descending order: the most expensive dish comes first, since the comment names the sort key but not the direction. Ascending is still the more conventional reading.\",\n    \"args\": \"[[{ name: \\\"Soup\\\", price: 5 }, { name: \\\"Steak\\\", price: 20 }]]\",\n    \"alt\": \"export function sortByPrice(dishes: { name: string; price: number }[]) {\\n  return [...dishes].sort((a, b) => b.price - a.price);\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "Sorts dishes by price",
+      "code_reading": "Ascending order: the cheapest dish comes first.",
+      "other_reading": "Descending order: the most expensive dish comes first, since the comment names the sort key but not the direction. Ascending is still the more conventional reading.",
+      "args": "[[{ name: \"Soup\", price: 5 }, { name: \"Steak\", price: 20 }]]",
+      "alt": "export function sortByPrice(dishes: { name: string; price: number }[]) {\n  return [...dishes].sort((a, b) => b.price - a.price);\n}",
+      "altFile": "runs/check/sort-by-price-1/other-1.ts",
+      "original": {
+        "value": "[{\"name\":\"Soup\",\"price\":5},{\"name\":\"Steak\",\"price\":20}]"
+      },
+      "other": {
+        "value": "[{\"name\":\"Steak\",\"price\":20},{\"name\":\"Soup\",\"price\":5}]"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 3,
+        "failed": 4,
+        "total": 7
+      }
+    }
+  ]
+}

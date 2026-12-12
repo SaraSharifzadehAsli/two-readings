@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:56:31.552Z",
+  "case": "merge-blocks",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { mergeBlocks } from \"subject\";\n\n```ts\n/**\n * Merges delivery time blocks that overlap or touch.\n * Each block is [start, end] with start <= end, in whole hours.\n * Returns the merged blocks sorted by start.\n */\nexport function mergeBlocks(blocks: [number, number][]): [number, number][] {\n  const sorted = [...blocks].sort((a, b) => a[0] - b[0]);\n  const out: [number, number][] = [];\n  for (const [s, e] of sorted) {\n    const last = out[out.length - 1];\n    if (last && s <= last[1]) last[1] = Math.max(last[1], e);\n    else out.push([s, e]);\n  }\n  return out;\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { mergeBlocks } from \"subject\";\n\ntype Block = [number, number];\n\ndescribe(\"mergeBlocks\", () => {\n  it(\"returns an empty array for no blocks\", () => {\n    expect(mergeBlocks([])).toEqual([]);\n  });\n\n  it(\"returns a single block unchanged\", () => {\n    expect(mergeBlocks([[9, 11]])).toEqual([[9, 11]]);\n  });\n\n  it(\"keeps separate blocks apart\", () => {\n    expect(mergeBlocks([[9, 10], [12, 14]])).toEqual([[9, 10], [12, 14]]);\n  });\n\n  it(\"keeps blocks with a one-hour gap apart\", () => {\n    expect(mergeBlocks([[9, 10], [11, 12]])).toEqual([[9, 10], [11, 12]]);\n  });\n\n  it(\"merges overlapping blocks\", () => {\n    expect(mergeBlocks([[9, 12], [11, 14]])).toEqual([[9, 14]]);\n  });\n\n  it(\"merges touching blocks\", () => {\n    expect(mergeBlocks([[9, 11], [11, 13]])).toEqual([[9, 13]]);\n  });\n\n  it(\"keeps the outer end when one block contains another\", () => {\n    expect(mergeBlocks([[9, 17], [11, 13]])).toEqual([[9, 17]]);\n  });\n\n  it(\"merges blocks that share a start\", () => {\n    expect(mergeBlocks([[9, 10], [9, 13]])).toEqual([[9, 13]]);\n  });\n\n  it(\"merges duplicate blocks\", () => {\n    expect(mergeBlocks([[9, 11], [9, 11]])).toEqual([[9, 11]]);\n  });\n\n  it(\"merges a chain of overlapping and touching blocks\", () => {\n    expect(mergeBlocks([[8, 10], [9, 12], [12, 15]])).toEqual([[8, 15]]);\n  });\n\n  it(\"handles zero-length blocks\", () => {\n    expect(mergeBlocks([[9, 9], [9, 11], [13, 13]])).toEqual([[9, 11], [13, 13]]);\n  });\n\n  it(\"sorts unsorted input by numeric start before merging\", () => {\n    expect(mergeBlocks([[14, 16], [2, 4], [10, 12], [3, 5]])).toEqual([\n      [2, 5],\n      [10, 12],\n      [14, 16],\n    ]);\n  });\n\n  it(\"does not mutate the input array or its blocks\", () => {\n    const input: Block[] = [[11, 14], [9, 12]];\n\n    mergeBlocks(input);\n\n    expect(input).toEqual([[11, 14], [9, 12]]);\n  });\n\n  it(\"returns new tuples rather than references to the input blocks\", () => {\n    const block: Block = [9, 11];\n\n    const result = mergeBlocks([block]);\n\n    expect(result[0]).not.toBe(block);\n  });\n});\n```",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3134,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 1163,
+    "output_tokens_details": {
+      "thinking_tokens": 150
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3134,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1163,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3134,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3134
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

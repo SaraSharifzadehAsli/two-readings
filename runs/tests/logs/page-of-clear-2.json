@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:57:34.853Z",
+  "case": "page-of-clear",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { pageOf } from \"subject\";\n\n```ts\n/**\n * Returns the dishes shown on page `page` of the menu, `pageSize` dishes per page.\n * Pages are numbered from 1, so page 1 holds the first `pageSize` dishes.\n * `page` and `pageSize` are whole numbers >= 1.\n */\nexport function pageOf<T>(dishes: T[], page: number, pageSize: number): T[] {\n  return dishes.slice((page - 1) * pageSize, page * pageSize);\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { pageOf } from \"subject\";\n\ndescribe(\"pageOf\", () => {\n  const dishes = [\"soup\", \"salad\", \"pasta\", \"risotto\", \"steak\", \"cake\", \"sorbet\"];\n\n  it(\"returns the first pageSize dishes for page 1\", () => {\n    expect(pageOf(dishes, 1, 3)).toEqual([\"soup\", \"salad\", \"pasta\"]);\n  });\n\n  it(\"returns the next dishes for a middle page\", () => {\n    expect(pageOf(dishes, 2, 3)).toEqual([\"risotto\", \"steak\", \"cake\"]);\n  });\n\n  it(\"returns only the remaining dishes on a partial last page\", () => {\n    expect(pageOf(dishes, 3, 3)).toEqual([\"sorbet\"]);\n  });\n\n  it(\"returns a full last page when the menu divides evenly\", () => {\n    expect(pageOf(dishes.slice(0, 6), 2, 3)).toEqual([\"risotto\", \"steak\", \"cake\"]);\n  });\n\n  it(\"returns an empty array for the page just after an evenly divided menu\", () => {\n    expect(pageOf(dishes.slice(0, 6), 3, 3)).toEqual([]);\n  });\n\n  it(\"returns an empty array for a page far past the end\", () => {\n    expect(pageOf(dishes, 100, 3)).toEqual([]);\n  });\n\n  it(\"returns one dish per page when pageSize is 1\", () => {\n    expect(pageOf(dishes, 1, 1)).toEqual([\"soup\"]);\n    expect(pageOf(dishes, 7, 1)).toEqual([\"sorbet\"]);\n    expect(pageOf(dishes, 8, 1)).toEqual([]);\n  });\n\n  it(\"returns the whole menu when pageSize equals or exceeds its length\", () => {\n    expect(pageOf(dishes, 1, 7)).toEqual(dishes);\n    expect(pageOf(dishes, 1, 50)).toEqual(dishes);\n  });\n\n  it(\"returns an empty array for an empty menu\", () => {\n    expect(pageOf([], 1, 3)).toEqual([]);\n  });\n\n  it(\"does not modify the input array\", () => {\n    const input = [...dishes];\n    pageOf(input, 2, 3);\n    expect(input).toEqual(dishes);\n  });\n\n  it(\"keeps the original object references\", () => {\n    const menu = [{ name: \"soup\" }, { name: \"salad\" }];\n    expect(pageOf(menu, 2, 1)[0]).toBe(menu[1]);\n  });\n});\n```",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3072,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 954,
+    "output_tokens_details": {
+      "thinking_tokens": 80
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3072,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 954,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3072,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3072
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

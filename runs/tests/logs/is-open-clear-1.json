@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:57:14.040Z",
+  "case": "is-open-clear",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { isOpen } from \"subject\";\n\n```ts\n/**\n * Returns true if the restaurant is open at the given time: from `open` (included)\n * until `close` (not included), so at the closing time itself it is closed.\n * All times are \"HH:MM\" strings on the same day; opening hours never cross midnight.\n */\nexport function isOpen(open: string, close: string, time: string): boolean {\n  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));\n  return m(open) <= m(time) && m(time) < m(close);\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { isOpen } from \"subject\";\n\ndescribe(\"isOpen\", () => {\n  describe(\"typical opening hours (09:00 to 17:00)\", () => {\n    it.each([\n      [\"00:00\", false],\n      [\"08:00\", false],\n      [\"08:59\", false],\n      [\"09:00\", true],\n      [\"09:01\", true],\n      [\"12:30\", true],\n      [\"16:59\", true],\n      [\"17:00\", false],\n      [\"17:01\", false],\n      [\"23:59\", false],\n    ])(\"at %s returns %s\", (time, expected) => {\n      expect(isOpen(\"09:00\", \"17:00\", time)).toBe(expected);\n    });\n  });\n\n  describe(\"opening and closing times with non-zero minutes\", () => {\n    it.each([\n      [\"10:44\", false],\n      [\"10:45\", true],\n      [\"11:00\", true],\n      [\"14:14\", true],\n      [\"14:15\", false],\n    ])(\"10:45 to 14:15 at %s returns %s\", (time, expected) => {\n      expect(isOpen(\"10:45\", \"14:15\", time)).toBe(expected);\n    });\n  });\n\n  describe(\"day boundaries\", () => {\n    it(\"is open at midnight when opening at 00:00\", () => {\n      expect(isOpen(\"00:00\", \"06:00\", \"00:00\")).toBe(true);\n    });\n\n    it(\"is open at 23:58 when closing at 23:59\", () => {\n      expect(isOpen(\"18:00\", \"23:59\", \"23:58\")).toBe(true);\n    });\n\n    it(\"is closed at 23:59 when closing at 23:59\", () => {\n      expect(isOpen(\"18:00\", \"23:59\", \"23:59\")).toBe(false);\n    });\n  });\n\n  describe(\"very short opening window\", () => {\n    it.each([\n      [\"11:59\", false],\n      [\"12:00\", true],\n      [\"12:01\", false],\n    ])(\"12:00 to 12:01 at %s returns %s\", (time, expected) => {\n      expect(isOpen(\"12:00\", \"12:01\", time)).toBe(expected);\n    });\n  });\n});\n```",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3092,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 770,
+    "output_tokens_details": {
+      "thinking_tokens": 80
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3092,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 770,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3092,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3092
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

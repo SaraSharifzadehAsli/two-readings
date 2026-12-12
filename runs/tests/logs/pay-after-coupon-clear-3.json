@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:57:26.718Z",
+  "case": "pay-after-coupon-clear",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { payAfterCoupon } from \"subject\";\n\n```ts\n/**\n * Returns the amount the customer pays after using a percentage coupon.\n * The coupon takes `percent` per cent off the items total only; the delivery fee\n * is added afterwards at full price.\n * Amounts are whole toman; the discount is rounded down. 0 <= percent <= 100.\n */\nexport function payAfterCoupon(itemsTotal: number, deliveryFee: number, percent: number): number {\n  const discount = Math.floor((itemsTotal * percent) / 100);\n  return itemsTotal - discount + deliveryFee;\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { payAfterCoupon } from \"subject\";\n\ndescribe(\"payAfterCoupon\", () => {\n  it(\"discounts the items total and adds the delivery fee\", () => {\n    expect(payAfterCoupon(200_000, 30_000, 10)).toBe(210_000);\n  });\n\n  it(\"does not discount the delivery fee\", () => {\n    expect(payAfterCoupon(100_000, 40_000, 50)).toBe(90_000);\n  });\n\n  it(\"charges the full amount with a 0% coupon\", () => {\n    expect(payAfterCoupon(150_000, 25_000, 0)).toBe(175_000);\n  });\n\n  it(\"charges only the delivery fee with a 100% coupon\", () => {\n    expect(payAfterCoupon(150_000, 25_000, 100)).toBe(25_000);\n  });\n\n  it(\"rounds the discount down, not the amount paid\", () => {\n    // 15% of 999 is 149.85, so the discount is 149\n    expect(payAfterCoupon(999, 0, 15)).toBe(850);\n  });\n\n  it(\"gives no discount when it would be less than one toman\", () => {\n    expect(payAfterCoupon(99, 10, 1)).toBe(109);\n  });\n\n  it(\"rounds a half-toman discount down\", () => {\n    expect(payAfterCoupon(101, 0, 50)).toBe(51);\n  });\n\n  it(\"handles an items total of zero\", () => {\n    expect(payAfterCoupon(0, 30_000, 20)).toBe(30_000);\n  });\n\n  it(\"handles a zero delivery fee\", () => {\n    expect(payAfterCoupon(80_000, 0, 25)).toBe(60_000);\n  });\n\n  it(\"stays exact for large amounts\", () => {\n    expect(payAfterCoupon(1_000_000_000, 500_000, 33)).toBe(670_500_000);\n  });\n});\n```",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3104,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 818,
+    "output_tokens_details": {
+      "thinking_tokens": 170
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3104,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 818,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3104,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3104
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

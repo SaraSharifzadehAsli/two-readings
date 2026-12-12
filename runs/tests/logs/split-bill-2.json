@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:56:07.961Z",
+  "case": "split-bill",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { splitBill } from \"subject\";\n\n```ts\n/**\n * Splits a bill of `total` toman evenly between `people` friends, in whole toman.\n * Returns how much each person pays, in the order of the friends; the amounts add up to `total`.\n * `total` >= 0 and `people` >= 1 are whole numbers.\n */\nexport function splitBill(total: number, people: number): number[] {\n  const base = Math.floor(total / people);\n  const extra = total - base * people;\n  return Array.from({ length: people }, (_, i) => base + (i < extra ? 1 : 0));\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "The code gives leftover toman to the first friends in the list, but the doc comment doesn't promise this, so the tests don't require it. If it's intended, document it and add `expect(splitBill(100, 3)).toEqual([34, 33, 33])`.",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { splitBill } from \"subject\";\n\nconst sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);\n// The docs don't say who pays the leftover toman, so compare amounts regardless of order.\nconst sorted = (xs: number[]) => [...xs].sort((a, b) => a - b);\n\ndescribe(\"splitBill\", () => {\n  it(\"splits a divisible total into equal shares\", () => {\n    expect(splitBill(90_000, 3)).toEqual([30_000, 30_000, 30_000]);\n  });\n\n  it(\"spreads a remainder one toman at a time\", () => {\n    expect(sorted(splitBill(100, 3))).toEqual([33, 33, 34]);\n    expect(sorted(splitBill(11, 4))).toEqual([2, 3, 3, 3]);\n  });\n\n  it(\"gives the whole bill to a single person\", () => {\n    expect(splitBill(12_345, 1)).toEqual([12_345]);\n  });\n\n  it(\"returns all zeros for a zero bill\", () => {\n    expect(splitBill(0, 4)).toEqual([0, 0, 0, 0]);\n  });\n\n  it(\"handles fewer toman than people\", () => {\n    expect(sorted(splitBill(2, 5))).toEqual([0, 0, 0, 1, 1]);\n  });\n\n  it(\"handles a large total\", () => {\n    expect(sorted(splitBill(1_000_000_000_001, 2))).toEqual([\n      500_000_000_000,\n      500_000_000_001,\n    ]);\n  });\n\n  it(\"is whole, even and exact across many inputs\", () => {\n    for (let total = 0; total <= 200; total++) {\n      for (let people = 1; people <= 20; people++) {\n        const shares = splitBill(total, people);\n\n        expect(shares).toHaveLength(people);\n        expect(shares.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);\n        expect(sum(shares)).toBe(total);\n        expect(Math.max(...shares) - Math.min(...shares)).toBeLessThanOrEqual(1);\n      }\n    }\n  });\n});\n```\n\nThe code gives leftover toman to the first friends in the list, but the doc comment doesn't promise this, so the tests don't require it. If it's intended, document it and add `expect(splitBill(100, 3)).toEqual([34, 33, 33])`.",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3091,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 1091,
+    "output_tokens_details": {
+      "thinking_tokens": 270
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3091,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1091,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3091,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3091
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

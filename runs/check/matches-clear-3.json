@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-12T13:59:48.517Z",
+  "case": "matches-clear",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"ignoring upper and lower case\",\n    \"code_reading\": \"Both strings are converted to lower case and then compared. \\\"ß\\\" stays \\\"ß\\\", so it does not match \\\"SS\\\".\",\n    \"other_reading\": \"Letters that differ only by case are treated as equal, including mappings that change length. The upper case of \\\"ß\\\" is \\\"SS\\\", so \\\"WEISS\\\" matches \\\"Weißwurst\\\".\",\n    \"args\": \"[\\\"Weißwurst\\\", \\\"WEISS\\\"]\",\n    \"alt\": \"export function matches(dishName: string, query: string): boolean {\\n  const fold = (s: string): string => s.toUpperCase().toLowerCase();\\n  return fold(dishName).includes(fold(query));\\n}\"\n  },\n  {\n    \"phrase\": \"contains the search text\",\n    \"code_reading\": \"Containment is checked on the raw UTF-16 code units, so a precomposed \\\"é\\\" does not match \\\"e\\\" followed by a combining accent.\",\n    \"other_reading\": \"Containment is about the text as a reader sees it, so canonically equivalent spellings of the same characters match.\",\n    \"args\": \"[\\\"Cafe\\\\u0301 Latte\\\", \\\"caf\\\\u00e9\\\"]\",\n    \"alt\": \"export function matches(dishName: string, query: string): boolean {\\n  const fold = (s: string): string => s.normalize(\\\"NFC\\\").toLowerCase().normalize(\\\"NFC\\\");\\n  return fold(dishName).includes(fold(query));\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "ignoring upper and lower case",
+      "code_reading": "Both strings are converted to lower case and then compared. \"ß\" stays \"ß\", so it does not match \"SS\".",
+      "other_reading": "Letters that differ only by case are treated as equal, including mappings that change length. The upper case of \"ß\" is \"SS\", so \"WEISS\" matches \"Weißwurst\".",
+      "args": "[\"Weißwurst\", \"WEISS\"]",
+      "alt": "export function matches(dishName: string, query: string): boolean {\n  const fold = (s: string): string => s.toUpperCase().toLowerCase();\n  return fold(dishName).includes(fold(query));\n}",
+      "altFile": "runs/check/matches-clear-3/other-1.ts",
+      "original": {
+        "value": "false"
+      },
+      "other": {
+        "value": "true"
+      },
+      "status": "undecided",
+      "tests": {
+        "loaded": true,
+        "passed": 17,
+        "failed": 0,
+        "total": 17
+      }
+    },
+    {
+      "phrase": "contains the search text",
+      "code_reading": "Containment is checked on the raw UTF-16 code units, so a precomposed \"é\" does not match \"e\" followed by a combining accent.",
+      "other_reading": "Containment is about the text as a reader sees it, so canonically equivalent spellings of the same characters match.",
+      "args": "[\"Cafe\\u0301 Latte\", \"caf\\u00e9\"]",
+      "alt": "export function matches(dishName: string, query: string): boolean {\n  const fold = (s: string): string => s.normalize(\"NFC\").toLowerCase().normalize(\"NFC\");\n  return fold(dishName).includes(fold(query));\n}",
+      "altFile": "runs/check/matches-clear-3/other-2.ts",
+      "original": {
+        "value": "false"
+      },
+      "other": {
+        "value": "true"
+      },
+      "status": "undecided",
+      "tests": {
+        "loaded": true,
+        "passed": 17,
+        "failed": 0,
+        "total": 17
+      }
+    }
+  ]
+}

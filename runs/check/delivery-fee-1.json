@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:02.452Z",
+  "case": "delivery-fee",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"each extra kilometre costs 5,000 toman\",\n    \"code_reading\": \"Every started kilometre beyond 3 km is charged in full: the extra distance is rounded up, so 3.5 km costs 5,000 toman.\",\n    \"other_reading\": \"Only each completed extra kilometre is charged: the extra distance is rounded down, so 3.5 km costs nothing.\",\n    \"args\": \"[3.5]\",\n    \"alt\": \"export function deliveryFee(km: number): number {\\n  return km <= 3 ? 0 : Math.floor(km - 3) * 5000;\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "each extra kilometre costs 5,000 toman",
+      "code_reading": "Every started kilometre beyond 3 km is charged in full: the extra distance is rounded up, so 3.5 km costs 5,000 toman.",
+      "other_reading": "Only each completed extra kilometre is charged: the extra distance is rounded down, so 3.5 km costs nothing.",
+      "args": "[3.5]",
+      "alt": "export function deliveryFee(km: number): number {\n  return km <= 3 ? 0 : Math.floor(km - 3) * 5000;\n}",
+      "altFile": "runs/check/delivery-fee-1/other-1.ts",
+      "original": {
+        "value": "5000"
+      },
+      "other": {
+        "value": "0"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 8,
+        "failed": 4,
+        "total": 12
+      }
+    }
+  ]
+}

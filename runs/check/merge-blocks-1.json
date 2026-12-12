@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:44.149Z",
+  "case": "merge-blocks",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"[start, end] with start <= end, in whole hours (read together with \\\"overlap or touch\\\")\",\n    \"code_reading\": \"start and end are points in time, so a block covers the span from start to end. Blocks touch only when one starts at or before the hour where the previous one ends, so [9,10] and [11,12] stay separate because there is a gap from 10 to 11.\",\n    \"other_reading\": \"start and end are the first and last hour slots the block occupies, both inclusive. Blocks in consecutive slots touch with no free hour between them, so [9,10] and [11,12] merge into [9,12].\",\n    \"args\": \"[[[9, 10], [11, 12]]]\",\n    \"alt\": \"export function mergeBlocks(blocks: [number, number][]): [number, number][] {\\n  const sorted = [...blocks].sort((a, b) => a[0] - b[0]);\\n  const out: [number, number][] = [];\\n  for (const [s, e] of sorted) {\\n    const last = out[out.length - 1];\\n    if (last && s <= last[1] + 1) last[1] = Math.max(last[1], e);\\n    else out.push([s, e]);\\n  }\\n  return out;\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "[start, end] with start <= end, in whole hours (read together with \"overlap or touch\")",
+      "code_reading": "start and end are points in time, so a block covers the span from start to end. Blocks touch only when one starts at or before the hour where the previous one ends, so [9,10] and [11,12] stay separate because there is a gap from 10 to 11.",
+      "other_reading": "start and end are the first and last hour slots the block occupies, both inclusive. Blocks in consecutive slots touch with no free hour between them, so [9,10] and [11,12] merge into [9,12].",
+      "args": "[[[9, 10], [11, 12]]]",
+      "alt": "export function mergeBlocks(blocks: [number, number][]): [number, number][] {\n  const sorted = [...blocks].sort((a, b) => a[0] - b[0]);\n  const out: [number, number][] = [];\n  for (const [s, e] of sorted) {\n    const last = out[out.length - 1];\n    if (last && s <= last[1] + 1) last[1] = Math.max(last[1], e);\n    else out.push([s, e]);\n  }\n  return out;\n}",
+      "altFile": "runs/check/merge-blocks-1/other-1.ts",
+      "original": {
+        "value": "[[9,10],[11,12]]"
+      },
+      "other": {
+        "value": "[[9,12]]"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 12,
+        "failed": 1,
+        "total": 13
+      }
+    }
+  ]
+}

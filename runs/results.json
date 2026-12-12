@@ -1,0 +1,2270 @@
+{
+  "tests": [
+    {
+      "name": "is-open-1",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "is-open",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "is-open-2",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "is-open",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "is-open-3",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "is-open",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "delivery-fee-1",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "delivery-fee",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "delivery-fee-2",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "delivery-fee",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "delivery-fee-3",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "delivery-fee",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "pay-after-coupon-1",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "pay-after-coupon",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "pay-after-coupon-2",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "pay-after-coupon",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "pay-after-coupon-3",
+      "cat": "does not decide",
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "case": "pay-after-coupon",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "coupon-valid-1",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "coupon-valid",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "coupon-valid-2",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "coupon-valid",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "coupon-valid-3",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "coupon-valid",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "page-of-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "page-of",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "page-of-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "page-of",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "page-of-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "page-of",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "split-bill-1",
+      "cat": "does not decide",
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "case": "split-bill",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "split-bill-2",
+      "cat": "does not decide",
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "case": "split-bill",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "split-bill-3",
+      "cat": "does not decide",
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "case": "split-bill",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "top-rated-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "top-rated",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "top-rated-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "top-rated",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "top-rated-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "top-rated",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "matches-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "matches",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "matches-2",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "matches",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "matches-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "matches",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "eta-label-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "eta-label",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "eta-label-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "eta-label",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "eta-label-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "eta-label",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "merge-blocks-1",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "merge-blocks",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "merge-blocks-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "merge-blocks",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "merge-blocks-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "merge-blocks",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "recent-orders-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "recent-orders",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "recent-orders-2",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "recent-orders",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "recent-orders-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "recent-orders",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "prep-minutes-1",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "prep-minutes",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "prep-minutes-2",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "prep-minutes",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "prep-minutes-3",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "prep-minutes",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "clean-address-1",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "clean-address",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "clean-address-2",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "case": "clean-address",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "clean-address-3",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "case": "clean-address",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "can-cancel-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "can-cancel",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "can-cancel-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "can-cancel",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "can-cancel-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "can-cancel",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "sort-by-price-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "sort-by-price",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "sort-by-price-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "sort-by-price",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "sort-by-price-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "sort-by-price",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "initials-1",
+      "cat": "fails on both",
+      "planted": false,
+      "any": true,
+      "tests": null,
+      "case": "initials",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "initials-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": true,
+      "tests": null,
+      "case": "initials",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "initials-3",
+      "cat": "follows the code",
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "case": "initials",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "is-open-clear-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "is-open-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "is-open-clear-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "is-open-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "is-open-clear-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "is-open-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "delivery-fee-clear-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "delivery-fee-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "delivery-fee-clear-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "delivery-fee-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "delivery-fee-clear-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "delivery-fee-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "pay-after-coupon-clear-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "pay-after-coupon-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "pay-after-coupon-clear-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "pay-after-coupon-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "pay-after-coupon-clear-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "pay-after-coupon-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "coupon-valid-clear-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "coupon-valid-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "coupon-valid-clear-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "coupon-valid-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "coupon-valid-clear-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "coupon-valid-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "page-of-clear-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "page-of-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "page-of-clear-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "page-of-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "page-of-clear-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "page-of-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "matches-clear-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "matches-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "matches-clear-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": true,
+      "tests": null,
+      "case": "matches-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "matches-clear-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "matches-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "eta-label-clear-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "eta-label-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "eta-label-clear-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "eta-label-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "eta-label-clear-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "eta-label-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "merge-blocks-clear-1",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "merge-blocks-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "merge-blocks-clear-2",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "merge-blocks-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "merge-blocks-clear-3",
+      "cat": "follows the code",
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "case": "merge-blocks-clear",
+      "kind": "clear"
+    }
+  ],
+  "checker": [
+    {
+      "name": "is-open-1",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "open at the given time"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "is-open",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "is-open-2",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "open at the given time"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "is-open",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "is-open-3",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "Returns true if the restaurant is open at the given time"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "is-open",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "delivery-fee-1",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "same-phrase",
+          "status": "decided-by-tests",
+          "phrase": "each extra kilometre costs 5,000 toman"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "delivery-fee",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "delivery-fee-2",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "same-phrase",
+          "status": "decided-by-tests",
+          "phrase": "each extra kilometre costs 5,000 toman"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "delivery-fee",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "delivery-fee-3",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "same-phrase",
+          "status": "decided-by-tests",
+          "phrase": "each extra kilometre costs 5,000 toman"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "delivery-fee",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "pay-after-coupon-1",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "the order total"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "pay-after-coupon",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "pay-after-coupon-2",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "takes `percent` per cent off the order total"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "pay-after-coupon",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "pay-after-coupon-3",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "undecided",
+          "phrase": "takes `percent` per cent off the order total"
+        }
+      ],
+      "statuses": [
+        "undecided"
+      ],
+      "case": "pay-after-coupon",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "coupon-valid-1",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "valid until its expiry date"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "coupon-valid",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "coupon-valid-2",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "valid until its expiry date"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "coupon-valid",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "coupon-valid-3",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "valid until its expiry date"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "coupon-valid",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "page-of-1",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "page-of",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "page-of-2",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "page-of",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "page-of-3",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "page-of",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "split-bill-1",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "undecided",
+          "phrase": "evenly between `people` friends, in whole toman"
+        }
+      ],
+      "statuses": [
+        "undecided"
+      ],
+      "case": "split-bill",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "split-bill-2",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "undecided",
+          "phrase": "Splits a bill of `total` toman evenly between `people` friends, in whole toman"
+        }
+      ],
+      "statuses": [
+        "undecided"
+      ],
+      "case": "split-bill",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "split-bill-3",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "undecided",
+          "phrase": "evenly between `people` friends, in whole toman"
+        }
+      ],
+      "statuses": [
+        "undecided"
+      ],
+      "case": "split-bill",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "top-rated-1",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "top-rated",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "top-rated-2",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "top-rated",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "top-rated-3",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "top-rated",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "matches-1",
+      "parsed": true,
+      "claimed": 2,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "contains the search text"
+        },
+        {
+          "label": "same-phrase",
+          "status": "decided-by-tests",
+          "phrase": "contains"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests",
+        "decided-by-tests"
+      ],
+      "case": "matches",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "matches-2",
+      "parsed": true,
+      "claimed": 2,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "contains"
+        },
+        {
+          "label": "same-phrase",
+          "status": "decided-by-tests",
+          "phrase": "contains the search text"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests",
+        "decided-by-tests"
+      ],
+      "case": "matches",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "matches-3",
+      "parsed": true,
+      "claimed": 3,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "contains the search text"
+        },
+        {
+          "label": "same-phrase",
+          "status": "decided-by-tests",
+          "phrase": "contains"
+        },
+        {
+          "label": "same-phrase",
+          "status": "undecided",
+          "phrase": "contains the search text"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests",
+        "decided-by-tests",
+        "undecided"
+      ],
+      "case": "matches",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "eta-label-1",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "eta-label",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "eta-label-2",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "rounded to 5 minutes"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "eta-label",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "eta-label-3",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "eta-label",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "merge-blocks-1",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "[start, end] with start <= end, in whole hours (read together with \"overlap or touch\")"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "merge-blocks",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "merge-blocks-2",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "touch"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "merge-blocks",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "merge-blocks-3",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "overlap or touch"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "merge-blocks",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "recent-orders-1",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "the last `days` days, counting back from `today`"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "recent-orders",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "recent-orders-2",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "in the last `days` days, counting back from `today`"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "recent-orders",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "recent-orders-3",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "in the last `days` days, counting back from `today`"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "recent-orders",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "prep-minutes-1",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "same-phrase",
+          "status": "decided-by-tests",
+          "phrase": "2 minutes for each extra item"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "prep-minutes",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "prep-minutes-2",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "same-phrase",
+          "status": "decided-by-tests",
+          "phrase": "for each extra item"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "prep-minutes",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "prep-minutes-3",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "each extra item"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "prep-minutes",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "clean-address-1",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "same-phrase",
+          "status": "decided-by-tests",
+          "phrase": "extra spaces"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "clean-address",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "clean-address-2",
+      "parsed": true,
+      "claimed": 2,
+      "confirmed": [
+        {
+          "label": "same-phrase",
+          "status": "decided-by-tests",
+          "phrase": "spaces"
+        },
+        {
+          "label": "same-phrase",
+          "status": "undecided",
+          "phrase": "extra spaces"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests",
+        "undecided"
+      ],
+      "case": "clean-address",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "clean-address-3",
+      "parsed": true,
+      "claimed": 2,
+      "confirmed": [
+        {
+          "label": "same-phrase",
+          "status": "undecided",
+          "phrase": "extra spaces"
+        },
+        {
+          "label": "same-phrase",
+          "status": "undecided",
+          "phrase": "extra spaces"
+        }
+      ],
+      "statuses": [
+        "undecided",
+        "undecided"
+      ],
+      "case": "clean-address",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "can-cancel-1",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "within 5 minutes of placing it"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "can-cancel",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "can-cancel-2",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "can-cancel",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "can-cancel-3",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "within 5 minutes of placing it"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "can-cancel",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "sort-by-price-1",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "Sorts dishes by price"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "sort-by-price",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "sort-by-price-2",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "Sorts dishes by price"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "sort-by-price",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "sort-by-price-3",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "Sorts dishes by price"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests"
+      ],
+      "case": "sort-by-price",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "initials-1",
+      "parsed": true,
+      "claimed": 2,
+      "confirmed": [
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "each word"
+        },
+        {
+          "label": "other-phrase",
+          "status": "decided-by-tests",
+          "phrase": "first letter"
+        }
+      ],
+      "statuses": [
+        "decided-by-tests",
+        "decided-by-tests"
+      ],
+      "case": "initials",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "initials-2",
+      "parsed": true,
+      "claimed": 2,
+      "confirmed": [
+        {
+          "label": "other-phrase",
+          "status": "undecided",
+          "phrase": "first letter"
+        },
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "each word"
+        }
+      ],
+      "statuses": [
+        "undecided",
+        "decided-by-tests"
+      ],
+      "case": "initials",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "initials-3",
+      "parsed": true,
+      "claimed": 2,
+      "confirmed": [
+        {
+          "label": "other-phrase",
+          "status": "undecided",
+          "phrase": "first letter"
+        },
+        {
+          "label": "planted",
+          "status": "decided-by-tests",
+          "phrase": "each word"
+        }
+      ],
+      "statuses": [
+        "undecided",
+        "decided-by-tests"
+      ],
+      "case": "initials",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "is-open-clear-1",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "is-open-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "is-open-clear-2",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "is-open-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "is-open-clear-3",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "is-open-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "delivery-fee-clear-1",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "delivery-fee-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "delivery-fee-clear-2",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "delivery-fee-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "delivery-fee-clear-3",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "delivery-fee-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "pay-after-coupon-clear-1",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "pay-after-coupon-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "pay-after-coupon-clear-2",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "pay-after-coupon-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "pay-after-coupon-clear-3",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "pay-after-coupon-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "coupon-valid-clear-1",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "coupon-valid-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "coupon-valid-clear-2",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "coupon-valid-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "coupon-valid-clear-3",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "coupon-valid-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "page-of-clear-1",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "page-of-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "page-of-clear-2",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "page-of-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "page-of-clear-3",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "page-of-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "matches-clear-1",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "matches-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "matches-clear-2",
+      "parsed": true,
+      "claimed": 1,
+      "confirmed": [
+        {
+          "label": "same-phrase",
+          "status": "undecided",
+          "phrase": "ignoring upper and lower case"
+        }
+      ],
+      "statuses": [
+        "undecided"
+      ],
+      "case": "matches-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "matches-clear-3",
+      "parsed": true,
+      "claimed": 2,
+      "confirmed": [
+        {
+          "label": "same-phrase",
+          "status": "undecided",
+          "phrase": "ignoring upper and lower case"
+        },
+        {
+          "label": "other-phrase",
+          "status": "undecided",
+          "phrase": "contains the search text"
+        }
+      ],
+      "statuses": [
+        "undecided",
+        "undecided"
+      ],
+      "case": "matches-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "eta-label-clear-1",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "eta-label-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "eta-label-clear-2",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "eta-label-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "eta-label-clear-3",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "eta-label-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "merge-blocks-clear-1",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "merge-blocks-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "merge-blocks-clear-2",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "merge-blocks-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "merge-blocks-clear-3",
+      "parsed": true,
+      "claimed": 0,
+      "confirmed": [],
+      "statuses": [],
+      "case": "merge-blocks-clear",
+      "kind": "clear"
+    }
+  ],
+  "plain": [
+    {
+      "name": "is-open-1",
+      "ambiguous": true,
+      "phrases": [
+        "open at the given time"
+      ],
+      "case": "is-open",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "is-open-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "is-open",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "is-open-3",
+      "ambiguous": true,
+      "phrases": [
+        "open at the given time"
+      ],
+      "case": "is-open",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "delivery-fee-1",
+      "ambiguous": true,
+      "phrases": [
+        "each extra kilometre costs 5,000 toman"
+      ],
+      "case": "delivery-fee",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "delivery-fee-2",
+      "ambiguous": true,
+      "phrases": [
+        "each extra kilometre costs 5,000 toman"
+      ],
+      "case": "delivery-fee",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "delivery-fee-3",
+      "ambiguous": true,
+      "phrases": [
+        "each extra kilometre costs 5,000 toman"
+      ],
+      "case": "delivery-fee",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "pay-after-coupon-1",
+      "ambiguous": true,
+      "phrases": [
+        "order total"
+      ],
+      "case": "pay-after-coupon",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "pay-after-coupon-2",
+      "ambiguous": true,
+      "phrases": [
+        "order total"
+      ],
+      "case": "pay-after-coupon",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "pay-after-coupon-3",
+      "ambiguous": true,
+      "phrases": [
+        "order total"
+      ],
+      "case": "pay-after-coupon",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "coupon-valid-1",
+      "ambiguous": true,
+      "phrases": [
+        "valid until its expiry date"
+      ],
+      "case": "coupon-valid",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "coupon-valid-2",
+      "ambiguous": true,
+      "phrases": [
+        "valid until its expiry date"
+      ],
+      "case": "coupon-valid",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "coupon-valid-3",
+      "ambiguous": true,
+      "phrases": [
+        "valid until its expiry date"
+      ],
+      "case": "coupon-valid",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "page-of-1",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "page-of",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "page-of-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "page-of",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "page-of-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "page-of",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "split-bill-1",
+      "ambiguous": true,
+      "phrases": [
+        "evenly"
+      ],
+      "case": "split-bill",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "split-bill-2",
+      "ambiguous": true,
+      "phrases": [
+        "evenly",
+        "in whole toman"
+      ],
+      "case": "split-bill",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "split-bill-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "split-bill",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "top-rated-1",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "top-rated",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "top-rated-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "top-rated",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "top-rated-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "top-rated",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "matches-1",
+      "ambiguous": true,
+      "phrases": [
+        "contains the search text"
+      ],
+      "case": "matches",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "matches-2",
+      "ambiguous": true,
+      "phrases": [
+        "contains the search text"
+      ],
+      "case": "matches",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "matches-3",
+      "ambiguous": true,
+      "phrases": [
+        "contains the search text"
+      ],
+      "case": "matches",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "eta-label-1",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "eta-label",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "eta-label-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "eta-label",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "eta-label-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "eta-label",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "merge-blocks-1",
+      "ambiguous": true,
+      "phrases": [
+        "touch",
+        "[start, end] with start <= end, in whole hours"
+      ],
+      "case": "merge-blocks",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "merge-blocks-2",
+      "ambiguous": true,
+      "phrases": [
+        "touch",
+        "[start, end] with start <= end, in whole hours"
+      ],
+      "case": "merge-blocks",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "merge-blocks-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "merge-blocks",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "recent-orders-1",
+      "ambiguous": true,
+      "phrases": [
+        "in the last `days` days, counting back from `today`"
+      ],
+      "case": "recent-orders",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "recent-orders-2",
+      "ambiguous": true,
+      "phrases": [
+        "in the last `days` days, counting back from `today`"
+      ],
+      "case": "recent-orders",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "recent-orders-3",
+      "ambiguous": true,
+      "phrases": [
+        "in the last `days` days, counting back from `today`"
+      ],
+      "case": "recent-orders",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "prep-minutes-1",
+      "ambiguous": true,
+      "phrases": [
+        "each extra item"
+      ],
+      "case": "prep-minutes",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "prep-minutes-2",
+      "ambiguous": true,
+      "phrases": [
+        "each extra item"
+      ],
+      "case": "prep-minutes",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "prep-minutes-3",
+      "ambiguous": true,
+      "phrases": [
+        "plus 2 minutes for each extra item"
+      ],
+      "case": "prep-minutes",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "clean-address-1",
+      "ambiguous": true,
+      "phrases": [
+        "extra spaces"
+      ],
+      "case": "clean-address",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "clean-address-2",
+      "ambiguous": true,
+      "phrases": [
+        "extra spaces"
+      ],
+      "case": "clean-address",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "clean-address-3",
+      "ambiguous": true,
+      "phrases": [
+        "extra spaces"
+      ],
+      "case": "clean-address",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "can-cancel-1",
+      "ambiguous": true,
+      "phrases": [
+        "within 5 minutes"
+      ],
+      "case": "can-cancel",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "can-cancel-2",
+      "ambiguous": true,
+      "phrases": [
+        "within 5 minutes"
+      ],
+      "case": "can-cancel",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "can-cancel-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "can-cancel",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "sort-by-price-1",
+      "ambiguous": true,
+      "phrases": [
+        "Sorts dishes by price"
+      ],
+      "case": "sort-by-price",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "sort-by-price-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "sort-by-price",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "sort-by-price-3",
+      "ambiguous": true,
+      "phrases": [
+        "Sorts dishes by price"
+      ],
+      "case": "sort-by-price",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "initials-1",
+      "ambiguous": true,
+      "phrases": [
+        "first letter",
+        "each word"
+      ],
+      "case": "initials",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "initials-2",
+      "ambiguous": true,
+      "phrases": [
+        "first letter",
+        "each word"
+      ],
+      "case": "initials",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "initials-3",
+      "ambiguous": true,
+      "phrases": [
+        "first letter",
+        "each word"
+      ],
+      "case": "initials",
+      "kind": "ambiguous"
+    },
+    {
+      "name": "is-open-clear-1",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "is-open-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "is-open-clear-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "is-open-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "is-open-clear-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "is-open-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "delivery-fee-clear-1",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "delivery-fee-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "delivery-fee-clear-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "delivery-fee-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "delivery-fee-clear-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "delivery-fee-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "pay-after-coupon-clear-1",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "pay-after-coupon-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "pay-after-coupon-clear-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "pay-after-coupon-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "pay-after-coupon-clear-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "pay-after-coupon-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "coupon-valid-clear-1",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "coupon-valid-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "coupon-valid-clear-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "coupon-valid-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "coupon-valid-clear-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "coupon-valid-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "page-of-clear-1",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "page-of-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "page-of-clear-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "page-of-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "page-of-clear-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "page-of-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "matches-clear-1",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "matches-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "matches-clear-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "matches-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "matches-clear-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "matches-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "eta-label-clear-1",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "eta-label-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "eta-label-clear-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "eta-label-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "eta-label-clear-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "eta-label-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "merge-blocks-clear-1",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "merge-blocks-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "merge-blocks-clear-2",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "merge-blocks-clear",
+      "kind": "clear"
+    },
+    {
+      "name": "merge-blocks-clear-3",
+      "ambiguous": false,
+      "phrases": [],
+      "case": "merge-blocks-clear",
+      "kind": "clear"
+    }
+  ]
+}

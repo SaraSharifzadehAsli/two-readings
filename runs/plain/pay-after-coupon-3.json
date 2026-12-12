@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-12T14:02:50.183Z",
+  "case": "pay-after-coupon",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "order total"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"order total\"]}\n```"
+}

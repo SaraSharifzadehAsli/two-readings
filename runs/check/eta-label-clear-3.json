@@ -1,0 +1,9 @@
+{
+  "started": "2026-12-12T13:59:54.564Z",
+  "case": "eta-label-clear",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": []}\n```\n\nI found no phrase with two reasonable readings that would give different results for an allowed input:\n\n- **\"Rounded to the nearest multiple of 5 minutes\":** `minutes` is a whole number, so it can never be exactly halfway between two multiples of 5. No tie-breaking rule is needed, and the examples (22 → 20, 23 → 25) confirm ordinary nearest rounding.\n- **\"Never shows less than 5 min\":** This sets a floor of 5, which only affects inputs 1 and 2 (they would otherwise round to 0).\n- **`like \"25 min\"`:** This fixes the output format as the number, a space, then `min`. It gives no reason to switch to hours for large values.",
+  "parsed": true,
+  "findings": []
+}

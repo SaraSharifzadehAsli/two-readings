@@ -1,0 +1,12 @@
+{
+  "started": "2026-12-12T14:03:35.541Z",
+  "case": "initials",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "first letter",
+    "each word"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"first letter\", \"each word\"]}\n```"
+}

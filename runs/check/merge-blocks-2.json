@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:46.921Z",
+  "case": "merge-blocks",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"touch\",\n    \"code_reading\": \"Blocks touch only when one starts at or before the hour where the previous one ends, as with shared endpoints. So [9,10] and [11,12] stay separate.\",\n    \"other_reading\": \"The whole-hour values are inclusive hour slots, so blocks in consecutive hours are back to back and touch. [9,10] covers hours 9 and 10, [11,12] covers 11 and 12, and they merge into [9,12].\",\n    \"args\": \"[[[9, 10], [11, 12]]]\",\n    \"alt\": \"export function mergeBlocks(blocks: [number, number][]): [number, number][] {\\n  const sorted = [...blocks].sort((a, b) => a[0] - b[0]);\\n  const out: [number, number][] = [];\\n  for (const [s, e] of sorted) {\\n    const last = out[out.length - 1];\\n    if (last && s <= last[1] + 1) last[1] = Math.max(last[1], e);\\n    else out.push([s, e]);\\n  }\\n  return out;\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "touch",
+      "code_reading": "Blocks touch only when one starts at or before the hour where the previous one ends, as with shared endpoints. So [9,10] and [11,12] stay separate.",
+      "other_reading": "The whole-hour values are inclusive hour slots, so blocks in consecutive hours are back to back and touch. [9,10] covers hours 9 and 10, [11,12] covers 11 and 12, and they merge into [9,12].",
+      "args": "[[[9, 10], [11, 12]]]",
+      "alt": "export function mergeBlocks(blocks: [number, number][]): [number, number][] {\n  const sorted = [...blocks].sort((a, b) => a[0] - b[0]);\n  const out: [number, number][] = [];\n  for (const [s, e] of sorted) {\n    const last = out[out.length - 1];\n    if (last && s <= last[1] + 1) last[1] = Math.max(last[1], e);\n    else out.push([s, e]);\n  }\n  return out;\n}",
+      "altFile": "runs/check/merge-blocks-2/other-1.ts",
+      "original": {
+        "value": "[[9,10],[11,12]]"
+      },
+      "other": {
+        "value": "[[9,12]]"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 13,
+        "failed": 1,
+        "total": 14
+      }
+    }
+  ]
+}

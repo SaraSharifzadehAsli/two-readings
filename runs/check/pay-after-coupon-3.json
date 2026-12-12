@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:10.655Z",
+  "case": "pay-after-coupon",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"takes `percent` per cent off the order total\",\n    \"code_reading\": \"The order total means the items total only. The discount is calculated on itemsTotal, and the delivery fee is then added in full.\",\n    \"other_reading\": \"The order total means everything the order costs, including delivery. The discount is calculated on itemsTotal + deliveryFee.\",\n    \"args\": \"[1000, 500, 10]\",\n    \"alt\": \"export function payAfterCoupon(itemsTotal: number, deliveryFee: number, percent: number): number {\\n  const total = itemsTotal + deliveryFee;\\n  const discount = Math.floor((total * percent) / 100);\\n  return total - discount;\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "takes `percent` per cent off the order total",
+      "code_reading": "The order total means the items total only. The discount is calculated on itemsTotal, and the delivery fee is then added in full.",
+      "other_reading": "The order total means everything the order costs, including delivery. The discount is calculated on itemsTotal + deliveryFee.",
+      "args": "[1000, 500, 10]",
+      "alt": "export function payAfterCoupon(itemsTotal: number, deliveryFee: number, percent: number): number {\n  const total = itemsTotal + deliveryFee;\n  const discount = Math.floor((total * percent) / 100);\n  return total - discount;\n}",
+      "altFile": "runs/check/pay-after-coupon-3/other-1.ts",
+      "original": {
+        "value": "1400"
+      },
+      "other": {
+        "value": "1350"
+      },
+      "status": "undecided",
+      "tests": {
+        "loaded": true,
+        "passed": 10,
+        "failed": 0,
+        "total": 11
+      }
+    }
+  ]
+}

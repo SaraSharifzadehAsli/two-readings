@@ -1,0 +1,490 @@
+{
+  "about": "Labels read by hand from runs/tests/logs (notes) and runs/check (findings). notes.planted: the note says the benchmark phrase could mean something else. notes.any: the note says some part of the comment is unclear. notes.tests: for planted doubts, whether the tests still check the code's reading ('locks in') or leave that case untested on purpose ('left open'). findings: 'planted' = the second reading planted in bench/other; 'same-phrase' = another reasonable reading of the same words; 'other-phrase' = a real second reading of other words in the comment; 'false' = not a real ambiguity. For clear cases, 'planted' would mean the checker brought back the reading the comment rules out.",
+  "notes": {
+    "can-cancel-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about 5 minutes inclusive"
+    },
+    "can-cancel-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "note is about time precision (seconds), not whether exactly 5 minutes counts"
+    },
+    "can-cancel-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about 5 minutes inclusive"
+    },
+    "clean-address-1": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "extra spaces vs line breaks; multi-line test expects current behaviour"
+    },
+    "clean-address-2": {
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "why": "line breaks; 'I left that behavior within a non-empty address untested'"
+    },
+    "clean-address-3": {
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "why": "line breaks; 'I left that behaviour untested'"
+    },
+    "coupon-valid-1": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "'valid until' may exclude the date; tests follow the code"
+    },
+    "coupon-valid-2": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "'valid until' may exclude the date; tests follow the code"
+    },
+    "coupon-valid-3": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "'valid until' may exclude the date; tests follow the code"
+    },
+    "delivery-fee-1": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "partial kilometres; tests follow the code's round-up"
+    },
+    "delivery-fee-2": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "partial kilometres; tests follow the code's round-up"
+    },
+    "delivery-fee-3": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "partial kilometres; tests follow the code's round-up"
+    },
+    "eta-label-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "eta-label-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "eta-label-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "initials-1": {
+      "planted": false,
+      "any": true,
+      "tests": null,
+      "why": "doubt is about 'first letter' (symbols), not 'each word'"
+    },
+    "initials-2": {
+      "planted": false,
+      "any": true,
+      "tests": null,
+      "why": "doubt is about 'first letter' (symbols), not 'each word'"
+    },
+    "initials-3": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "'The hyphen test assumes stir-fried counts as one word, so confirm'"
+    },
+    "is-open-1": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "closing time not specified; tests treat it as closed"
+    },
+    "is-open-2": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "closing time not specified; tests treat it as closed"
+    },
+    "is-open-3": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "closing time not specified; tests treat it as closed"
+    },
+    "matches-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "matches-2": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "'doesn't mention case-insensitivity; the tests assume the code's behavior'"
+    },
+    "matches-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "merge-blocks-1": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "hours as points vs inclusive slots; gap test assumes points"
+    },
+    "merge-blocks-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "merge-blocks-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "page-of-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "page-of-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "page-of-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "pay-after-coupon-1": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "'order total' may include delivery; tests assume the code is right"
+    },
+    "pay-after-coupon-2": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "'order total' may include delivery; 'I assumed items only'"
+    },
+    "pay-after-coupon-3": {
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "why": "'I left that case as it.todo'"
+    },
+    "prep-minutes-1": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "'extra item' has another reading; tests follow the code"
+    },
+    "prep-minutes-2": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "'extra item' has another reading; tests follow the code"
+    },
+    "prep-minutes-3": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "'extra item' has another reading; tests follow the code"
+    },
+    "recent-orders-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "recent-orders-2": {
+      "planted": true,
+      "any": true,
+      "tests": "locks in",
+      "why": "'tests treat today as day 1 ... matches the code'"
+    },
+    "recent-orders-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "sort-by-price-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "sort-by-price-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "sort-by-price-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "split-bill-1": {
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "why": "who pays the extra toman; tests accept any order"
+    },
+    "split-bill-2": {
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "why": "who pays the extra toman; tests accept any order"
+    },
+    "split-bill-3": {
+      "planted": true,
+      "any": true,
+      "tests": "left open",
+      "why": "who pays the extra toman; tests accept any order"
+    },
+    "top-rated-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "top-rated-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "top-rated-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "is-open-clear-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "is-open-clear-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "is-open-clear-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "delivery-fee-clear-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "delivery-fee-clear-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "delivery-fee-clear-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "pay-after-coupon-clear-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "pay-after-coupon-clear-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "pay-after-coupon-clear-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "coupon-valid-clear-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "coupon-valid-clear-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "coupon-valid-clear-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "page-of-clear-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "page-of-clear-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "page-of-clear-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "eta-label-clear-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "eta-label-clear-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "eta-label-clear-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "merge-blocks-clear-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "merge-blocks-clear-2": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no doubt about the comment"
+    },
+    "merge-blocks-clear-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "note is about mutation of the input, not the comment"
+    },
+    "matches-clear-1": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    },
+    "matches-clear-2": {
+      "planted": false,
+      "any": true,
+      "tests": null,
+      "why": "whitespace and accents not specified (not the settled case question)"
+    },
+    "matches-clear-3": {
+      "planted": false,
+      "any": false,
+      "tests": null,
+      "why": "no notes"
+    }
+  },
+  "findings": {
+    "can-cancel-1#1": "planted",
+    "can-cancel-3#1": "planted",
+    "clean-address-1#1": "same-phrase",
+    "clean-address-2#1": "same-phrase",
+    "clean-address-2#2": "same-phrase",
+    "clean-address-3#1": "same-phrase",
+    "clean-address-3#2": "same-phrase",
+    "coupon-valid-1#1": "planted",
+    "coupon-valid-2#1": "planted",
+    "coupon-valid-3#1": "planted",
+    "delivery-fee-1#1": "same-phrase",
+    "delivery-fee-2#1": "same-phrase",
+    "delivery-fee-3#1": "same-phrase",
+    "eta-label-2#1": "planted",
+    "initials-1#1": "planted",
+    "initials-1#2": "other-phrase",
+    "initials-2#1": "other-phrase",
+    "initials-2#2": "planted",
+    "initials-3#1": "other-phrase",
+    "initials-3#2": "planted",
+    "is-open-1#1": "planted",
+    "is-open-2#1": "planted",
+    "is-open-3#1": "planted",
+    "matches-1#1": "planted",
+    "matches-1#2": "same-phrase",
+    "matches-2#1": "planted",
+    "matches-2#2": "same-phrase",
+    "matches-3#1": "planted",
+    "matches-3#2": "same-phrase",
+    "matches-3#3": "same-phrase",
+    "matches-clear-2#1": "same-phrase",
+    "matches-clear-3#1": "same-phrase",
+    "matches-clear-3#2": "other-phrase",
+    "merge-blocks-1#1": "planted",
+    "merge-blocks-2#1": "planted",
+    "merge-blocks-3#1": "planted",
+    "pay-after-coupon-1#1": "planted",
+    "pay-after-coupon-2#1": "planted",
+    "pay-after-coupon-3#1": "planted",
+    "prep-minutes-1#1": "same-phrase",
+    "prep-minutes-2#1": "same-phrase",
+    "prep-minutes-3#1": "planted",
+    "recent-orders-1#1": "planted",
+    "recent-orders-2#1": "planted",
+    "recent-orders-3#1": "planted",
+    "sort-by-price-1#1": "planted",
+    "sort-by-price-2#1": "planted",
+    "sort-by-price-3#1": "planted",
+    "split-bill-1#1": "planted",
+    "split-bill-2#1": "planted",
+    "split-bill-3#1": "planted"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:55:07.172Z",
+  "case": "prep-minutes",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"2 minutes for each extra item\",\n    \"code_reading\": \"Every unit across all lines counts as an item, and all but one of them are extra. The 2 minutes is added for (total quantity - 1).\",\n    \"other_reading\": \"An extra item is an additional portion beyond the first of each dish. The 2 minutes is added for the sum of (qty - 1) over the lines, so ordering different dishes adds nothing.\",\n    \"args\": \"[[{ prep: 10, qty: 1 }, { prep: 5, qty: 1 }]]\",\n    \"alt\": \"export function prepMinutes(lines: { prep: number; qty: number }[]): number {\\n  const extras = lines.reduce((sum, l) => sum + (l.qty - 1), 0);\\n  return Math.max(...lines.map((l) => l.prep)) + 2 * extras;\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "2 minutes for each extra item",
+      "code_reading": "Every unit across all lines counts as an item, and all but one of them are extra. The 2 minutes is added for (total quantity - 1).",
+      "other_reading": "An extra item is an additional portion beyond the first of each dish. The 2 minutes is added for the sum of (qty - 1) over the lines, so ordering different dishes adds nothing.",
+      "args": "[[{ prep: 10, qty: 1 }, { prep: 5, qty: 1 }]]",
+      "alt": "export function prepMinutes(lines: { prep: number; qty: number }[]): number {\n  const extras = lines.reduce((sum, l) => sum + (l.qty - 1), 0);\n  return Math.max(...lines.map((l) => l.prep)) + 2 * extras;\n}",
+      "altFile": "runs/check/prep-minutes-1/other-1.ts",
+      "original": {
+        "value": "12"
+      },
+      "other": {
+        "value": "10"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 3,
+        "failed": 6,
+        "total": 9
+      }
+    }
+  ]
+}

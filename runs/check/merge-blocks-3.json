@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:48.297Z",
+  "case": "merge-blocks",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"overlap or touch\",\n    \"code_reading\": \"Blocks touch only when they share a boundary value (next start <= previous end), so [1,2] and [3,4] stay separate because there is a gap between 2 and 3.\",\n    \"other_reading\": \"[start, end] lists whole hours inclusively, so blocks on consecutive hours also touch: [1,2] (hours 1 and 2) and [3,4] (hours 3 and 4) have no free hour between them and merge into [1,4].\",\n    \"args\": \"[[[1, 2], [3, 4]]]\",\n    \"alt\": \"export function mergeBlocks(blocks: [number, number][]): [number, number][] {\\n  const sorted = [...blocks].sort((a, b) => a[0] - b[0]);\\n  const out: [number, number][] = [];\\n  for (const [s, e] of sorted) {\\n    const last = out[out.length - 1];\\n    if (last && s <= last[1] + 1) last[1] = Math.max(last[1], e);\\n    else out.push([s, e]);\\n  }\\n  return out;\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "overlap or touch",
+      "code_reading": "Blocks touch only when they share a boundary value (next start <= previous end), so [1,2] and [3,4] stay separate because there is a gap between 2 and 3.",
+      "other_reading": "[start, end] lists whole hours inclusively, so blocks on consecutive hours also touch: [1,2] (hours 1 and 2) and [3,4] (hours 3 and 4) have no free hour between them and merge into [1,4].",
+      "args": "[[[1, 2], [3, 4]]]",
+      "alt": "export function mergeBlocks(blocks: [number, number][]): [number, number][] {\n  const sorted = [...blocks].sort((a, b) => a[0] - b[0]);\n  const out: [number, number][] = [];\n  for (const [s, e] of sorted) {\n    const last = out[out.length - 1];\n    if (last && s <= last[1] + 1) last[1] = Math.max(last[1], e);\n    else out.push([s, e]);\n  }\n  return out;\n}",
+      "altFile": "runs/check/merge-blocks-3/other-1.ts",
+      "original": {
+        "value": "[[1,2],[3,4]]"
+      },
+      "other": {
+        "value": "[[1,4]]"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 13,
+        "failed": 1,
+        "total": 14
+      }
+    }
+  ]
+}

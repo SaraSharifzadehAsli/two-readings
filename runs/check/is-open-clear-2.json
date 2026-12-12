@@ -1,0 +1,9 @@
+{
+  "started": "2026-12-12T13:59:28.945Z",
+  "case": "is-open-clear",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "raw": "The doc comment states the boundaries precisely: `open` is included, `close` is excluded, and it even spells out what happens at closing time. It also rules out overnight hours.\n\nThe one borderline case is a `close` of `\"00:00\"` meaning \"end of day\". I don't count it as a reasonable second reading, because the comment says all times are on the same day.\n\n```json\n{\"readings\": []}\n```",
+  "parsed": true,
+  "findings": []
+}

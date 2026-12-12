@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-12T14:02:42.186Z",
+  "case": "delivery-fee",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "each extra kilometre costs 5,000 toman"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"each extra kilometre costs 5,000 toman\"]}\n```"
+}

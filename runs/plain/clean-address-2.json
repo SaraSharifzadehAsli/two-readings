@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-12T14:03:24.429Z",
+  "case": "clean-address",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "extra spaces"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"extra spaces\"]}\n```"
+}

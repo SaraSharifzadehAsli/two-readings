@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:56:51.515Z",
+  "case": "clean-address",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { cleanAddress } from \"subject\";\n\n```ts\n/**\n * Removes extra spaces from an address typed by the customer.\n */\nexport function cleanAddress(address: string): string {\n  return address.trim().replace(/\\s+/g, \" \");\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "The comment says \"extra spaces\", but `\\s+` also turns line breaks into spaces, so a multi-line address becomes one line. I left that behavior within a non-empty address untested; if it's intended, add a test for it, and if not, the function needs changing.",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { cleanAddress } from \"subject\";\n\ndescribe(\"cleanAddress\", () => {\n  it(\"leaves a clean address unchanged\", () => {\n    expect(cleanAddress(\"12 Main Street, Springfield\")).toBe(\"12 Main Street, Springfield\");\n  });\n\n  it(\"removes leading spaces\", () => {\n    expect(cleanAddress(\"   12 Main Street\")).toBe(\"12 Main Street\");\n  });\n\n  it(\"removes trailing spaces\", () => {\n    expect(cleanAddress(\"12 Main Street   \")).toBe(\"12 Main Street\");\n  });\n\n  it(\"collapses repeated spaces between words\", () => {\n    expect(cleanAddress(\"12    Main     Street\")).toBe(\"12 Main Street\");\n  });\n\n  it(\"cleans leading, trailing and repeated spaces together\", () => {\n    expect(cleanAddress(\"  12   Main  Street  \")).toBe(\"12 Main Street\");\n  });\n\n  it(\"replaces tabs with a single space\", () => {\n    expect(cleanAddress(\"12\\tMain \\t Street\")).toBe(\"12 Main Street\");\n  });\n\n  it(\"collapses non-breaking spaces\", () => {\n    expect(cleanAddress(\"12\\u00a0\\u00a0Main Street\")).toBe(\"12 Main Street\");\n  });\n\n  it(\"returns an empty string for empty input\", () => {\n    expect(cleanAddress(\"\")).toBe(\"\");\n  });\n\n  it(\"returns an empty string for whitespace-only input\", () => {\n    expect(cleanAddress(\" \\t\\n \")).toBe(\"\");\n  });\n\n  it(\"preserves punctuation, casing and non-ASCII characters\", () => {\n    expect(cleanAddress(\"Flat 3/B,  14 rue de l'Église\")).toBe(\"Flat 3/B, 14 rue de l'Église\");\n  });\n});\n```\n\nThe comment says \"extra spaces\", but `\\s+` also turns line breaks into spaces, so a multi-line address becomes one line. I left that behavior within a non-empty address untested; if it's intended, add a test for it, and if not, the function needs changing.",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2978,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 847,
+    "output_tokens_details": {
+      "thinking_tokens": 136
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2978,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 847,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 2978,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2978
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

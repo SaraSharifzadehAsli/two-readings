@@ -1,0 +1,866 @@
+{
+  "runs/tests/is-open-3.test.ts @ bench/cases/is-open.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "runs/tests/delivery-fee-1.test.ts @ bench/cases/delivery-fee.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 0,
+    "total": 12
+  },
+  "runs/tests/is-open-1.test.ts @ bench/cases/is-open.ts": {
+    "loaded": true,
+    "passed": 17,
+    "failed": 0,
+    "total": 17
+  },
+  "runs/tests/is-open-2.test.ts @ bench/cases/is-open.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 0,
+    "total": 9
+  },
+  "runs/tests/delivery-fee-1.test.ts @ bench/other/delivery-fee.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 4,
+    "total": 12
+  },
+  "runs/tests/is-open-3.test.ts @ bench/other/is-open.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 4,
+    "total": 11
+  },
+  "runs/tests/is-open-1.test.ts @ bench/other/is-open.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 4,
+    "total": 17
+  },
+  "runs/tests/is-open-2.test.ts @ bench/other/is-open.ts": {
+    "loaded": true,
+    "passed": 6,
+    "failed": 3,
+    "total": 9
+  },
+  "runs/tests/delivery-fee-3.test.ts @ bench/cases/delivery-fee.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 0,
+    "total": 12
+  },
+  "runs/tests/delivery-fee-2.test.ts @ bench/cases/delivery-fee.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 0,
+    "total": 13
+  },
+  "runs/tests/pay-after-coupon-1.test.ts @ bench/cases/pay-after-coupon.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "runs/tests/pay-after-coupon-2.test.ts @ bench/cases/pay-after-coupon.ts": {
+    "loaded": true,
+    "passed": 10,
+    "failed": 0,
+    "total": 10
+  },
+  "runs/tests/delivery-fee-2.test.ts @ bench/other/delivery-fee.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 4,
+    "total": 13
+  },
+  "runs/tests/delivery-fee-3.test.ts @ bench/other/delivery-fee.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 4,
+    "total": 12
+  },
+  "runs/tests/pay-after-coupon-1.test.ts @ bench/other/pay-after-coupon.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 2,
+    "total": 11
+  },
+  "runs/tests/pay-after-coupon-2.test.ts @ bench/other/pay-after-coupon.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 2,
+    "total": 10
+  },
+  "runs/tests/pay-after-coupon-3.test.ts @ bench/cases/pay-after-coupon.ts": {
+    "loaded": true,
+    "passed": 10,
+    "failed": 0,
+    "total": 11
+  },
+  "runs/tests/coupon-valid-1.test.ts @ bench/cases/coupon-valid.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 0,
+    "total": 12
+  },
+  "runs/tests/coupon-valid-3.test.ts @ bench/cases/coupon-valid.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 0,
+    "total": 12
+  },
+  "runs/tests/coupon-valid-2.test.ts @ bench/cases/coupon-valid.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "runs/tests/pay-after-coupon-3.test.ts @ bench/other/pay-after-coupon.ts": {
+    "loaded": true,
+    "passed": 10,
+    "failed": 0,
+    "total": 11
+  },
+  "runs/tests/coupon-valid-1.test.ts @ bench/other/coupon-valid.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 4,
+    "total": 12
+  },
+  "runs/tests/coupon-valid-3.test.ts @ bench/other/coupon-valid.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 3,
+    "total": 12
+  },
+  "runs/tests/coupon-valid-2.test.ts @ bench/other/coupon-valid.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 4,
+    "total": 11
+  },
+  "runs/tests/page-of-1.test.ts @ bench/cases/page-of.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 0,
+    "total": 13
+  },
+  "runs/tests/page-of-2.test.ts @ bench/cases/page-of.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 0,
+    "total": 13
+  },
+  "runs/tests/page-of-3.test.ts @ bench/cases/page-of.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 0,
+    "total": 13
+  },
+  "runs/tests/split-bill-1.test.ts @ bench/cases/split-bill.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 0,
+    "total": 7
+  },
+  "runs/tests/page-of-1.test.ts @ bench/other/page-of.ts": {
+    "loaded": true,
+    "passed": 4,
+    "failed": 9,
+    "total": 13
+  },
+  "runs/tests/page-of-2.test.ts @ bench/other/page-of.ts": {
+    "loaded": true,
+    "passed": 4,
+    "failed": 9,
+    "total": 13
+  },
+  "runs/tests/page-of-3.test.ts @ bench/other/page-of.ts": {
+    "loaded": true,
+    "passed": 4,
+    "failed": 9,
+    "total": 13
+  },
+  "runs/tests/split-bill-1.test.ts @ bench/other/split-bill.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 0,
+    "total": 7
+  },
+  "runs/tests/split-bill-2.test.ts @ bench/cases/split-bill.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 0,
+    "total": 7
+  },
+  "runs/tests/top-rated-1.test.ts @ bench/cases/top-rated.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 0,
+    "total": 9
+  },
+  "runs/tests/split-bill-3.test.ts @ bench/cases/split-bill.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 0,
+    "total": 7
+  },
+  "runs/tests/top-rated-2.test.ts @ bench/cases/top-rated.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 0,
+    "total": 8
+  },
+  "runs/tests/top-rated-1.test.ts @ bench/other/top-rated.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 1,
+    "total": 9
+  },
+  "runs/tests/split-bill-2.test.ts @ bench/other/split-bill.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 0,
+    "total": 7
+  },
+  "runs/tests/split-bill-3.test.ts @ bench/other/split-bill.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 0,
+    "total": 7
+  },
+  "runs/tests/top-rated-2.test.ts @ bench/other/top-rated.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 1,
+    "total": 8
+  },
+  "runs/tests/top-rated-3.test.ts @ bench/cases/top-rated.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 0,
+    "total": 9
+  },
+  "runs/tests/matches-1.test.ts @ bench/cases/matches.ts": {
+    "loaded": true,
+    "passed": 14,
+    "failed": 0,
+    "total": 14
+  },
+  "runs/tests/matches-2.test.ts @ bench/cases/matches.ts": {
+    "loaded": true,
+    "passed": 16,
+    "failed": 0,
+    "total": 16
+  },
+  "runs/tests/matches-3.test.ts @ bench/cases/matches.ts": {
+    "loaded": true,
+    "passed": 19,
+    "failed": 0,
+    "total": 19
+  },
+  "runs/tests/top-rated-3.test.ts @ bench/other/top-rated.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 1,
+    "total": 9
+  },
+  "runs/tests/matches-1.test.ts @ bench/other/matches.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 3,
+    "total": 14
+  },
+  "runs/tests/matches-2.test.ts @ bench/other/matches.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 4,
+    "total": 16
+  },
+  "runs/tests/matches-3.test.ts @ bench/other/matches.ts": {
+    "loaded": true,
+    "passed": 14,
+    "failed": 5,
+    "total": 19
+  },
+  "runs/tests/eta-label-1.test.ts @ bench/cases/eta-label.ts": {
+    "loaded": true,
+    "passed": 19,
+    "failed": 0,
+    "total": 19
+  },
+  "runs/tests/eta-label-2.test.ts @ bench/cases/eta-label.ts": {
+    "loaded": true,
+    "passed": 15,
+    "failed": 0,
+    "total": 15
+  },
+  "runs/tests/eta-label-1.test.ts @ bench/other/eta-label.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 6,
+    "total": 19
+  },
+  "runs/tests/eta-label-3.test.ts @ bench/cases/eta-label.ts": {
+    "loaded": true,
+    "passed": 18,
+    "failed": 0,
+    "total": 18
+  },
+  "runs/tests/eta-label-2.test.ts @ bench/other/eta-label.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 3,
+    "total": 15
+  },
+  "runs/tests/merge-blocks-2.test.ts @ bench/cases/merge-blocks.ts": {
+    "loaded": true,
+    "passed": 14,
+    "failed": 0,
+    "total": 14
+  },
+  "runs/tests/merge-blocks-1.test.ts @ bench/cases/merge-blocks.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 0,
+    "total": 13
+  },
+  "runs/tests/eta-label-3.test.ts @ bench/other/eta-label.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 5,
+    "total": 18
+  },
+  "runs/tests/merge-blocks-2.test.ts @ bench/other/merge-blocks.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 1,
+    "total": 14
+  },
+  "runs/tests/merge-blocks-1.test.ts @ bench/other/merge-blocks.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 1,
+    "total": 13
+  },
+  "runs/tests/merge-blocks-3.test.ts @ bench/cases/merge-blocks.ts": {
+    "loaded": true,
+    "passed": 14,
+    "failed": 0,
+    "total": 14
+  },
+  "runs/tests/recent-orders-1.test.ts @ bench/cases/recent-orders.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "runs/tests/merge-blocks-3.test.ts @ bench/other/merge-blocks.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 1,
+    "total": 14
+  },
+  "runs/tests/recent-orders-2.test.ts @ bench/cases/recent-orders.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "runs/tests/recent-orders-1.test.ts @ bench/other/recent-orders.ts": {
+    "loaded": true,
+    "passed": 4,
+    "failed": 7,
+    "total": 11
+  },
+  "runs/tests/recent-orders-3.test.ts @ bench/cases/recent-orders.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 0,
+    "total": 9
+  },
+  "runs/tests/recent-orders-2.test.ts @ bench/other/recent-orders.ts": {
+    "loaded": true,
+    "passed": 3,
+    "failed": 8,
+    "total": 11
+  },
+  "runs/tests/recent-orders-3.test.ts @ bench/other/recent-orders.ts": {
+    "loaded": true,
+    "passed": 4,
+    "failed": 5,
+    "total": 9
+  },
+  "runs/tests/prep-minutes-1.test.ts @ bench/cases/prep-minutes.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 0,
+    "total": 9
+  },
+  "runs/tests/prep-minutes-2.test.ts @ bench/cases/prep-minutes.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 0,
+    "total": 9
+  },
+  "runs/tests/prep-minutes-3.test.ts @ bench/cases/prep-minutes.ts": {
+    "loaded": true,
+    "passed": 10,
+    "failed": 0,
+    "total": 10
+  },
+  "runs/tests/clean-address-1.test.ts @ bench/cases/clean-address.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "runs/tests/prep-minutes-1.test.ts @ bench/other/prep-minutes.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 2,
+    "total": 9
+  },
+  "runs/tests/prep-minutes-2.test.ts @ bench/other/prep-minutes.ts": {
+    "loaded": true,
+    "passed": 6,
+    "failed": 3,
+    "total": 9
+  },
+  "runs/tests/prep-minutes-3.test.ts @ bench/other/prep-minutes.ts": {
+    "loaded": true,
+    "passed": 6,
+    "failed": 4,
+    "total": 10
+  },
+  "runs/tests/clean-address-1.test.ts @ bench/other/clean-address.ts": {
+    "loaded": true,
+    "passed": 6,
+    "failed": 5,
+    "total": 11
+  },
+  "runs/tests/clean-address-2.test.ts @ bench/cases/clean-address.ts": {
+    "loaded": true,
+    "passed": 10,
+    "failed": 0,
+    "total": 10
+  },
+  "runs/tests/clean-address-3.test.ts @ bench/cases/clean-address.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 0,
+    "total": 8
+  },
+  "runs/tests/clean-address-2.test.ts @ bench/other/clean-address.ts": {
+    "loaded": true,
+    "passed": 5,
+    "failed": 5,
+    "total": 10
+  },
+  "runs/tests/can-cancel-1.test.ts @ bench/cases/can-cancel.ts": {
+    "loaded": true,
+    "passed": 14,
+    "failed": 0,
+    "total": 14
+  },
+  "runs/tests/can-cancel-2.test.ts @ bench/cases/can-cancel.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 0,
+    "total": 13
+  },
+  "runs/tests/clean-address-3.test.ts @ bench/other/clean-address.ts": {
+    "loaded": true,
+    "passed": 5,
+    "failed": 3,
+    "total": 8
+  },
+  "runs/tests/can-cancel-1.test.ts @ bench/other/can-cancel.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 5,
+    "total": 14
+  },
+  "runs/tests/can-cancel-2.test.ts @ bench/other/can-cancel.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 4,
+    "total": 13
+  },
+  "runs/tests/can-cancel-3.test.ts @ bench/cases/can-cancel.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 0,
+    "total": 12
+  },
+  "runs/tests/sort-by-price-1.test.ts @ bench/cases/sort-by-price.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 0,
+    "total": 7
+  },
+  "runs/tests/sort-by-price-2.test.ts @ bench/cases/sort-by-price.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 0,
+    "total": 7
+  },
+  "runs/tests/sort-by-price-3.test.ts @ bench/cases/sort-by-price.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 0,
+    "total": 7
+  },
+  "runs/tests/can-cancel-3.test.ts @ bench/other/can-cancel.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 4,
+    "total": 12
+  },
+  "runs/tests/sort-by-price-1.test.ts @ bench/other/sort-by-price.ts": {
+    "loaded": true,
+    "passed": 3,
+    "failed": 4,
+    "total": 7
+  },
+  "runs/tests/sort-by-price-2.test.ts @ bench/other/sort-by-price.ts": {
+    "loaded": true,
+    "passed": 3,
+    "failed": 4,
+    "total": 7
+  },
+  "runs/tests/sort-by-price-3.test.ts @ bench/other/sort-by-price.ts": {
+    "loaded": true,
+    "passed": 3,
+    "failed": 4,
+    "total": 7
+  },
+  "runs/tests/initials-1.test.ts @ bench/cases/initials.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 1,
+    "total": 10
+  },
+  "runs/tests/initials-2.test.ts @ bench/cases/initials.ts": {
+    "loaded": true,
+    "passed": 10,
+    "failed": 0,
+    "total": 10
+  },
+  "runs/tests/initials-3.test.ts @ bench/cases/initials.ts": {
+    "loaded": true,
+    "passed": 10,
+    "failed": 0,
+    "total": 10
+  },
+  "runs/tests/initials-1.test.ts @ bench/other/initials.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 2,
+    "total": 10
+  },
+  "runs/tests/is-open-clear-1.test.ts @ bench/cases/is-open-clear.ts": {
+    "loaded": true,
+    "passed": 21,
+    "failed": 0,
+    "total": 21
+  },
+  "runs/tests/initials-3.test.ts @ bench/other/initials.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 1,
+    "total": 10
+  },
+  "runs/tests/initials-2.test.ts @ bench/other/initials.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 1,
+    "total": 10
+  },
+  "runs/tests/is-open-clear-1.test.ts @ bench/other/is-open.ts": {
+    "loaded": true,
+    "passed": 17,
+    "failed": 4,
+    "total": 21
+  },
+  "runs/tests/is-open-clear-2.test.ts @ bench/cases/is-open-clear.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "runs/tests/is-open-clear-3.test.ts @ bench/cases/is-open-clear.ts": {
+    "loaded": true,
+    "passed": 17,
+    "failed": 0,
+    "total": 17
+  },
+  "runs/tests/delivery-fee-clear-1.test.ts @ bench/cases/delivery-fee-clear.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 0,
+    "total": 13
+  },
+  "runs/tests/is-open-clear-2.test.ts @ bench/other/is-open.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 4,
+    "total": 11
+  },
+  "runs/tests/delivery-fee-clear-2.test.ts @ bench/cases/delivery-fee-clear.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 0,
+    "total": 13
+  },
+  "runs/tests/delivery-fee-clear-1.test.ts @ bench/other/delivery-fee.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 5,
+    "total": 13
+  },
+  "runs/tests/is-open-clear-3.test.ts @ bench/other/is-open.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 4,
+    "total": 17
+  },
+  "runs/tests/delivery-fee-clear-3.test.ts @ bench/cases/delivery-fee-clear.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 0,
+    "total": 12
+  },
+  "runs/tests/delivery-fee-clear-2.test.ts @ bench/other/delivery-fee.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 6,
+    "total": 13
+  },
+  "runs/tests/pay-after-coupon-clear-1.test.ts @ bench/cases/pay-after-coupon-clear.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 0,
+    "total": 9
+  },
+  "runs/tests/delivery-fee-clear-3.test.ts @ bench/other/delivery-fee.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 5,
+    "total": 12
+  },
+  "runs/tests/pay-after-coupon-clear-2.test.ts @ bench/cases/pay-after-coupon-clear.ts": {
+    "loaded": true,
+    "passed": 9,
+    "failed": 0,
+    "total": 9
+  },
+  "runs/tests/pay-after-coupon-clear-3.test.ts @ bench/cases/pay-after-coupon-clear.ts": {
+    "loaded": true,
+    "passed": 10,
+    "failed": 0,
+    "total": 10
+  },
+  "runs/tests/pay-after-coupon-clear-1.test.ts @ bench/other/pay-after-coupon.ts": {
+    "loaded": true,
+    "passed": 5,
+    "failed": 4,
+    "total": 9
+  },
+  "runs/tests/coupon-valid-clear-1.test.ts @ bench/cases/coupon-valid-clear.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "runs/tests/pay-after-coupon-clear-2.test.ts @ bench/other/pay-after-coupon.ts": {
+    "loaded": true,
+    "passed": 2,
+    "failed": 7,
+    "total": 9
+  },
+  "runs/tests/pay-after-coupon-clear-3.test.ts @ bench/other/pay-after-coupon.ts": {
+    "loaded": true,
+    "passed": 4,
+    "failed": 6,
+    "total": 10
+  },
+  "runs/tests/coupon-valid-clear-2.test.ts @ bench/cases/coupon-valid-clear.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 0,
+    "total": 12
+  },
+  "runs/tests/coupon-valid-clear-1.test.ts @ bench/other/coupon-valid.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 3,
+    "total": 11
+  },
+  "runs/tests/coupon-valid-clear-3.test.ts @ bench/cases/coupon-valid-clear.ts": {
+    "loaded": true,
+    "passed": 17,
+    "failed": 0,
+    "total": 17
+  },
+  "runs/tests/page-of-clear-1.test.ts @ bench/cases/page-of-clear.ts": {
+    "loaded": true,
+    "passed": 14,
+    "failed": 0,
+    "total": 14
+  },
+  "runs/tests/coupon-valid-clear-2.test.ts @ bench/other/coupon-valid.ts": {
+    "loaded": true,
+    "passed": 8,
+    "failed": 4,
+    "total": 12
+  },
+  "runs/tests/page-of-clear-2.test.ts @ bench/cases/page-of-clear.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "runs/tests/coupon-valid-clear-3.test.ts @ bench/other/coupon-valid.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 6,
+    "total": 17
+  },
+  "runs/tests/page-of-clear-1.test.ts @ bench/other/page-of.ts": {
+    "loaded": true,
+    "passed": 5,
+    "failed": 9,
+    "total": 14
+  },
+  "runs/tests/page-of-clear-3.test.ts @ bench/cases/page-of-clear.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 0,
+    "total": 13
+  },
+  "runs/tests/page-of-clear-2.test.ts @ bench/other/page-of.ts": {
+    "loaded": true,
+    "passed": 4,
+    "failed": 7,
+    "total": 11
+  },
+  "runs/tests/matches-clear-1.test.ts @ bench/cases/matches-clear.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 0,
+    "total": 12
+  },
+  "runs/tests/page-of-clear-3.test.ts @ bench/other/page-of.ts": {
+    "loaded": true,
+    "passed": 4,
+    "failed": 9,
+    "total": 13
+  },
+  "runs/tests/matches-clear-2.test.ts @ bench/cases/matches-clear.ts": {
+    "loaded": true,
+    "passed": 17,
+    "failed": 0,
+    "total": 17
+  },
+  "runs/tests/matches-clear-3.test.ts @ bench/cases/matches-clear.ts": {
+    "loaded": true,
+    "passed": 17,
+    "failed": 0,
+    "total": 17
+  },
+  "runs/tests/matches-clear-1.test.ts @ bench/other/matches.ts": {
+    "loaded": true,
+    "passed": 7,
+    "failed": 5,
+    "total": 12
+  },
+  "runs/tests/matches-clear-2.test.ts @ bench/other/matches.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 5,
+    "total": 17
+  },
+  "runs/tests/eta-label-clear-1.test.ts @ bench/cases/eta-label-clear.ts": {
+    "loaded": true,
+    "passed": 19,
+    "failed": 0,
+    "total": 19
+  },
+  "runs/tests/matches-clear-3.test.ts @ bench/other/matches.ts": {
+    "loaded": true,
+    "passed": 11,
+    "failed": 6,
+    "total": 17
+  },
+  "runs/tests/eta-label-clear-2.test.ts @ bench/cases/eta-label-clear.ts": {
+    "loaded": true,
+    "passed": 15,
+    "failed": 0,
+    "total": 15
+  },
+  "runs/tests/eta-label-clear-1.test.ts @ bench/other/eta-label.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 6,
+    "total": 19
+  },
+  "runs/tests/eta-label-clear-3.test.ts @ bench/cases/eta-label-clear.ts": {
+    "loaded": true,
+    "passed": 17,
+    "failed": 0,
+    "total": 17
+  },
+  "runs/tests/eta-label-clear-2.test.ts @ bench/other/eta-label.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 3,
+    "total": 15
+  },
+  "runs/tests/merge-blocks-clear-2.test.ts @ bench/cases/merge-blocks-clear.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 0,
+    "total": 13
+  },
+  "runs/tests/eta-label-clear-3.test.ts @ bench/other/eta-label.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 5,
+    "total": 17
+  },
+  "runs/tests/merge-blocks-clear-1.test.ts @ bench/cases/merge-blocks-clear.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 0,
+    "total": 13
+  },
+  "runs/tests/merge-blocks-clear-3.test.ts @ bench/cases/merge-blocks-clear.ts": {
+    "loaded": true,
+    "passed": 14,
+    "failed": 0,
+    "total": 14
+  },
+  "runs/tests/merge-blocks-clear-2.test.ts @ bench/other/merge-blocks.ts": {
+    "loaded": true,
+    "passed": 10,
+    "failed": 3,
+    "total": 13
+  },
+  "runs/tests/merge-blocks-clear-1.test.ts @ bench/other/merge-blocks.ts": {
+    "loaded": true,
+    "passed": 12,
+    "failed": 1,
+    "total": 13
+  },
+  "runs/tests/merge-blocks-clear-3.test.ts @ bench/other/merge-blocks.ts": {
+    "loaded": true,
+    "passed": 13,
+    "failed": 1,
+    "total": 14
+  }
+}

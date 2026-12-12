@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:21.250Z",
+  "case": "split-bill",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"evenly between `people` friends, in whole toman\",\n    \"code_reading\": \"Shares differ by at most 1 toman, and when the total doesn't divide exactly, the leftover tomans go to the first friends in the list.\",\n    \"other_reading\": \"Shares differ by at most 1 toman, but the leftover tomans go to the last friends in the list. The comment does not say who pays them.\",\n    \"args\": \"[10, 3]\",\n    \"alt\": \"export function splitBill(total: number, people: number): number[] {\\n  const base = Math.floor(total / people);\\n  const extra = total - base * people;\\n  return Array.from({ length: people }, (_, i) => base + (i >= people - extra ? 1 : 0));\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "evenly between `people` friends, in whole toman",
+      "code_reading": "Shares differ by at most 1 toman, and when the total doesn't divide exactly, the leftover tomans go to the first friends in the list.",
+      "other_reading": "Shares differ by at most 1 toman, but the leftover tomans go to the last friends in the list. The comment does not say who pays them.",
+      "args": "[10, 3]",
+      "alt": "export function splitBill(total: number, people: number): number[] {\n  const base = Math.floor(total / people);\n  const extra = total - base * people;\n  return Array.from({ length: people }, (_, i) => base + (i >= people - extra ? 1 : 0));\n}",
+      "altFile": "runs/check/split-bill-1/other-1.ts",
+      "original": {
+        "value": "[4,3,3]"
+      },
+      "other": {
+        "value": "[3,3,4]"
+      },
+      "status": "undecided",
+      "tests": {
+        "loaded": true,
+        "passed": 7,
+        "failed": 0,
+        "total": 7
+      }
+    }
+  ]
+}

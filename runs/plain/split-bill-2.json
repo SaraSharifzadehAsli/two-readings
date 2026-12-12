@@ -1,0 +1,12 @@
+{
+  "started": "2026-12-12T14:02:57.828Z",
+  "case": "split-bill",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "evenly",
+    "in whole toman"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"evenly\", \"in whole toman\"]}\n```"
+}

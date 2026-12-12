@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:56:37.172Z",
+  "case": "recent-orders",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { recentOrders } from \"subject\";\n\n```ts\n/**\n * Returns the orders placed in the last `days` days, counting back from `today`.\n * Dates are \"YYYY-MM-DD\"; `days` >= 1 is a whole number; no order is dated after `today`.\n */\nexport function recentOrders(orders: { id: string; date: string }[], today: string, days: number) {\n  const d = new Date(`${today}T00:00:00Z`);\n  d.setUTCDate(d.getUTCDate() - (days - 1));\n  const from = d.toISOString().slice(0, 10);\n  return orders.filter((o) => o.date >= from);\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { recentOrders } from \"subject\";\n\nconst order = (id: string, date: string) => ({ id, date });\nconst ids = (orders: { id: string }[]) => orders.map((o) => o.id);\n\ndescribe(\"recentOrders\", () => {\n  it(\"returns only today's orders when days is 1\", () => {\n    const orders = [order(\"yesterday\", \"2026-06-14\"), order(\"today\", \"2026-06-15\")];\n\n    expect(ids(recentOrders(orders, \"2026-06-15\", 1))).toEqual([\"today\"]);\n  });\n\n  it(\"includes the first day of the window and excludes the day before it\", () => {\n    const orders = [\n      order(\"outside\", \"2026-06-08\"),\n      order(\"first\", \"2026-06-09\"),\n      order(\"middle\", \"2026-06-12\"),\n      order(\"today\", \"2026-06-15\"),\n    ];\n\n    expect(ids(recentOrders(orders, \"2026-06-15\", 7))).toEqual([\"first\", \"middle\", \"today\"]);\n  });\n\n  it.each([\n    [\"a month boundary\", \"2026-05-02\", 3, \"2026-04-30\", \"2026-04-29\"],\n    [\"a year boundary\", \"2026-01-02\", 3, \"2025-12-31\", \"2025-12-30\"],\n    [\"a leap day\", \"2028-03-01\", 2, \"2028-02-29\", \"2028-02-28\"],\n    [\"the end of February in a non-leap year\", \"2026-03-01\", 2, \"2026-02-28\", \"2026-02-27\"],\n    [\"a 365-day window\", \"2026-06-15\", 365, \"2025-06-16\", \"2025-06-15\"],\n  ])(\"counts back correctly across %s\", (_label, today, days, first, outside) => {\n    const orders = [order(\"outside\", outside), order(\"first\", first)];\n\n    expect(ids(recentOrders(orders, today, days))).toEqual([\"first\"]);\n  });\n\n  it(\"preserves input order and keeps multiple orders on the same date\", () => {\n    const orders = [\n      order(\"c\", \"2026-06-15\"),\n      order(\"a\", \"2026-06-13\"),\n      order(\"old\", \"2026-01-01\"),\n      order(\"b\", \"2026-06-15\"),\n    ];\n\n    expect(ids(recentOrders(orders, \"2026-06-15\", 3))).toEqual([\"c\", \"a\", \"b\"]);\n  });\n\n  it(\"returns an empty array when there are no orders\", () => {\n    expect(recentOrders([], \"2026-06-15\", 7)).toEqual([]);\n  });\n\n  it(\"returns an empty array when every order is too old\", () => {\n    expect(recentOrders([order(\"old\", \"2026-01-01\")], \"2026-06-15\", 7)).toEqual([]);\n  });\n\n  it(\"does not mutate the input array\", () => {\n    const orders = [order(\"old\", \"2026-01-01\"), order(\"today\", \"2026-06-15\")];\n    const snapshot = structuredClone(orders);\n\n    recentOrders(orders, \"2026-06-15\", 1);\n\n    expect(orders).toEqual(snapshot);\n  });\n});\n```",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3111,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 1131,
+    "output_tokens_details": {
+      "thinking_tokens": 120
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3111,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1131,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3111,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3111
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

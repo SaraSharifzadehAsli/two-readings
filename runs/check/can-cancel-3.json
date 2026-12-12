@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:59:12.545Z",
+  "case": "can-cancel",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"within 5 minutes of placing it\",\n    \"code_reading\": \"A clock-minute difference of up to and including 5 is allowed. For example, an order placed at 12:00 can still be cancelled when the time reads 12:05.\",\n    \"other_reading\": \"At most 5 real minutes may have elapsed. Because HH:MM drops the seconds, a displayed difference of 5 could be almost 6 minutes (12:00:00 to 12:05:59), so only differences under 5 are allowed. This also matches reading \\\"within\\\" as ending when the 5 minutes are up.\",\n    \"args\": \"[\\\"12:00\\\", \\\"12:05\\\"]\",\n    \"alt\": \"export function canCancel(placedAt: string, now: string): boolean {\\n  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));\\n  return m(now) - m(placedAt) < 5;\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "within 5 minutes of placing it",
+      "code_reading": "A clock-minute difference of up to and including 5 is allowed. For example, an order placed at 12:00 can still be cancelled when the time reads 12:05.",
+      "other_reading": "At most 5 real minutes may have elapsed. Because HH:MM drops the seconds, a displayed difference of 5 could be almost 6 minutes (12:00:00 to 12:05:59), so only differences under 5 are allowed. This also matches reading \"within\" as ending when the 5 minutes are up.",
+      "args": "[\"12:00\", \"12:05\"]",
+      "alt": "export function canCancel(placedAt: string, now: string): boolean {\n  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));\n  return m(now) - m(placedAt) < 5;\n}",
+      "altFile": "runs/check/can-cancel-3/other-1.ts",
+      "original": {
+        "value": "true"
+      },
+      "other": {
+        "value": "false"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 8,
+        "failed": 4,
+        "total": 12
+      }
+    }
+  ]
+}

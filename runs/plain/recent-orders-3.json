@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-12T14:03:16.851Z",
+  "case": "recent-orders",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "in the last `days` days, counting back from `today`"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"in the last `days` days, counting back from `today`\"]}\n```"
+}

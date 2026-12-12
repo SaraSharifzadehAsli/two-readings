@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:55:58.631Z",
+  "case": "coupon-valid",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { couponValid } from \"subject\";\n\n```ts\n/**\n * Returns true if a coupon can still be used.\n * A coupon is valid until its expiry date.\n * `expires` is \"YYYY-MM-DD\"; `now` is \"YYYY-MM-DDTHH:MM\" in the same time zone.\n */\nexport function couponValid(expires: string, now: string): boolean {\n  return now.slice(0, 10) <= expires;\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "- \"Valid until its expiry date\" could include or exclude that day. The tests follow the code (`<=`, inclusive), so please confirm that's the intended rule. If the coupon should stop at the start of that day, change the comparison to `<` and update the expiry-day and leap-day tests.\n- I haven't run these tests.",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { couponValid } from \"subject\";\n\ndescribe(\"couponValid\", () => {\n  it(\"is valid before the expiry date\", () => {\n    expect(couponValid(\"2026-06-15\", \"2026-06-14T12:00\")).toBe(true);\n  });\n\n  it(\"is invalid after the expiry date\", () => {\n    expect(couponValid(\"2026-06-15\", \"2026-06-16T12:00\")).toBe(false);\n  });\n\n  describe(\"on the expiry date (treated as inclusive)\", () => {\n    it.each([\"00:00\", \"12:00\", \"23:59\"])(\"is valid at %s\", (time) => {\n      expect(couponValid(\"2026-06-15\", `2026-06-15T${time}`)).toBe(true);\n    });\n  });\n\n  it(\"is invalid from midnight after the expiry date\", () => {\n    expect(couponValid(\"2026-06-15\", \"2026-06-16T00:00\")).toBe(false);\n  });\n\n  it.each([\n    [\"month\", \"2026-06-30\", \"2026-07-01T00:00\"],\n    [\"year\", \"2026-12-31\", \"2027-01-01T00:00\"],\n  ])(\"is invalid after crossing a %s boundary\", (_, expires, now) => {\n    expect(couponValid(expires, now)).toBe(false);\n  });\n\n  it.each([\n    [\"month\", \"2026-10-01\", \"2026-09-30T23:59\"],\n    [\"year\", \"2027-01-01\", \"2026-12-31T23:59\"],\n  ])(\"is valid before crossing a %s boundary\", (_, expires, now) => {\n    expect(couponValid(expires, now)).toBe(true);\n  });\n\n  it(\"handles a leap day expiry\", () => {\n    expect(couponValid(\"2028-02-29\", \"2028-02-29T23:59\")).toBe(true);\n    expect(couponValid(\"2028-02-29\", \"2028-03-01T00:00\")).toBe(false);\n  });\n});\n```\n\n- \"Valid until its expiry date\" could include or exclude that day. The tests follow the code (`<=`, inclusive), so please confirm that's the intended rule. If the coupon should stop at the start of that day, change the comparison to `<` and update the expiry-day and leap-day tests.\n- I haven't run these tests.",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3039,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 885,
+    "output_tokens_details": {
+      "thinking_tokens": 133
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3039,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 885,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3039,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3039
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

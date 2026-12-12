@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:56:07.799Z",
+  "case": "split-bill",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { splitBill } from \"subject\";\n\n```ts\n/**\n * Splits a bill of `total` toman evenly between `people` friends, in whole toman.\n * Returns how much each person pays, in the order of the friends; the amounts add up to `total`.\n * `total` >= 0 and `people` >= 1 are whole numbers.\n */\nexport function splitBill(total: number, people: number): number[] {\n  const base = Math.floor(total / people);\n  const extra = total - base * people;\n  return Array.from({ length: people }, (_, i) => base + (i < extra ? 1 : 0));\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "The doc comment doesn't say who pays the extra toman, so these tests accept any order. The code currently charges the first friends in the list; if that's intended, document it and add `expect(splitBill(11, 4)).toEqual([3, 3, 3, 2])`.",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { splitBill } from \"subject\";\n\nconst sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);\nconst ascending = (xs: number[]) => [...xs].sort((a, b) => a - b);\n\ndescribe(\"splitBill\", () => {\n  it(\"splits an exactly divisible total into equal shares\", () => {\n    expect(splitBill(90_000, 3)).toEqual([30_000, 30_000, 30_000]);\n  });\n\n  it(\"spreads a remainder of one toman to a single person\", () => {\n    expect(ascending(splitBill(10, 3))).toEqual([3, 3, 4]);\n  });\n\n  it(\"spreads a larger remainder one toman at a time\", () => {\n    expect(ascending(splitBill(11, 4))).toEqual([2, 3, 3, 3]);\n  });\n\n  it(\"gives the whole bill to a single person\", () => {\n    expect(splitBill(12_345, 1)).toEqual([12_345]);\n  });\n\n  it(\"returns all zeros for a zero total\", () => {\n    expect(splitBill(0, 4)).toEqual([0, 0, 0, 0]);\n  });\n\n  it(\"handles a total smaller than the number of people\", () => {\n    expect(ascending(splitBill(2, 5))).toEqual([0, 0, 0, 1, 1]);\n  });\n\n  it(\"keeps shares whole, even, and adding up to the total\", () => {\n    for (let total = 0; total <= 100; total++) {\n      for (let people = 1; people <= 12; people++) {\n        const shares = splitBill(total, people);\n\n        expect(shares).toHaveLength(people);\n        expect(shares.every(Number.isInteger)).toBe(true);\n        expect(sum(shares)).toBe(total);\n        expect(Math.max(...shares) - Math.min(...shares)).toBeLessThanOrEqual(1);\n      }\n    }\n  });\n});\n```\n\nThe doc comment doesn't say who pays the extra toman, so these tests accept any order. The code currently charges the first friends in the list; if that's intended, document it and add `expect(splitBill(11, 4)).toEqual([3, 3, 3, 2])`.",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3091,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 1104,
+    "output_tokens_details": {
+      "thinking_tokens": 358
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3091,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1104,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3091,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3091
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

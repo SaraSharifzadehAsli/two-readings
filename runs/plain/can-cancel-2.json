@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-12T14:03:26.514Z",
+  "case": "can-cancel",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "within 5 minutes"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"within 5 minutes\"]}\n```"
+}

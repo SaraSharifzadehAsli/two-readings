@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:59:05.594Z",
+  "case": "can-cancel",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"within 5 minutes of placing it\",\n    \"code_reading\": \"The limit is inclusive: cancellation is allowed when the difference between the HH:MM times is 5 minutes or less, including exactly 5.\",\n    \"other_reading\": \"The limit is exclusive: cancellation is allowed only while fewer than 5 minutes have elapsed on the HH:MM clock. Because seconds are dropped, a displayed difference of 5 could really be almost 6 minutes, so a developer could close the window once the difference reaches 5.\",\n    \"args\": \"[\\\"12:00\\\", \\\"12:05\\\"]\",\n    \"alt\": \"export function canCancel(placedAt: string, now: string): boolean {\\n  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));\\n  return m(now) - m(placedAt) < 5;\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "within 5 minutes of placing it",
+      "code_reading": "The limit is inclusive: cancellation is allowed when the difference between the HH:MM times is 5 minutes or less, including exactly 5.",
+      "other_reading": "The limit is exclusive: cancellation is allowed only while fewer than 5 minutes have elapsed on the HH:MM clock. Because seconds are dropped, a displayed difference of 5 could really be almost 6 minutes, so a developer could close the window once the difference reaches 5.",
+      "args": "[\"12:00\", \"12:05\"]",
+      "alt": "export function canCancel(placedAt: string, now: string): boolean {\n  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));\n  return m(now) - m(placedAt) < 5;\n}",
+      "altFile": "runs/check/can-cancel-1/other-1.ts",
+      "original": {
+        "value": "true"
+      },
+      "other": {
+        "value": "false"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 9,
+        "failed": 5,
+        "total": 14
+      }
+    }
+  ]
+}

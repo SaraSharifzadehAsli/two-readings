@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-12T13:59:20.790Z",
+  "case": "initials",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"first letter\",\n    \"code_reading\": \"The first character of each whitespace-separated chunk, even if it is punctuation, a symbol or a digit.\",\n    \"other_reading\": \"The first actual alphabetic letter of each word. Leading punctuation is skipped, and chunks with no letters add nothing.\",\n    \"args\": \"[\\\"Mac & Cheese (vegan)\\\"]\",\n    \"alt\": \"export function initials(name: string): string {\\n  return name\\n    .split(/\\\\s+/)\\n    .map((w) => w.match(/\\\\p{L}/u)?.[0] ?? \\\"\\\")\\n    .map((c) => c.toUpperCase())\\n    .join(\\\"\\\");\\n}\"\n  },\n  {\n    \"phrase\": \"each word\",\n    \"code_reading\": \"Words are separated only by whitespace, so a hyphenated compound counts as one word.\",\n    \"other_reading\": \"Each part of a hyphenated compound is a word of its own.\",\n    \"args\": \"[\\\"Sweet-and-sour pork\\\"]\",\n    \"alt\": \"export function initials(name: string): string {\\n  return name\\n    .split(/[\\\\s-]+/)\\n    .filter(Boolean)\\n    .map((w) => w[0]!.toUpperCase())\\n    .join(\\\"\\\");\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "first letter",
+      "code_reading": "The first character of each whitespace-separated chunk, even if it is punctuation, a symbol or a digit.",
+      "other_reading": "The first actual alphabetic letter of each word. Leading punctuation is skipped, and chunks with no letters add nothing.",
+      "args": "[\"Mac & Cheese (vegan)\"]",
+      "alt": "export function initials(name: string): string {\n  return name\n    .split(/\\s+/)\n    .map((w) => w.match(/\\p{L}/u)?.[0] ?? \"\")\n    .map((c) => c.toUpperCase())\n    .join(\"\");\n}",
+      "altFile": "runs/check/initials-3/other-1.ts",
+      "original": {
+        "value": "\"M&C(\""
+      },
+      "other": {
+        "value": "\"MCV\""
+      },
+      "status": "undecided",
+      "tests": {
+        "loaded": true,
+        "passed": 10,
+        "failed": 0,
+        "total": 10
+      }
+    },
+    {
+      "phrase": "each word",
+      "code_reading": "Words are separated only by whitespace, so a hyphenated compound counts as one word.",
+      "other_reading": "Each part of a hyphenated compound is a word of its own.",
+      "args": "[\"Sweet-and-sour pork\"]",
+      "alt": "export function initials(name: string): string {\n  return name\n    .split(/[\\s-]+/)\n    .filter(Boolean)\n    .map((w) => w[0]!.toUpperCase())\n    .join(\"\");\n}",
+      "altFile": "runs/check/initials-3/other-2.ts",
+      "original": {
+        "value": "\"SP\""
+      },
+      "other": {
+        "value": "\"SASP\""
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 9,
+        "failed": 1,
+        "total": 10
+      }
+    }
+  ]
+}

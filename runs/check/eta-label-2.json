@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:42.006Z",
+  "case": "eta-label",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"rounded to 5 minutes\",\n    \"code_reading\": \"Rounds to the nearest multiple of 5, so the estimate can go down (11 shows as \\\"10 min\\\"), with a minimum of 5.\",\n    \"other_reading\": \"Rounds up to the next multiple of 5, so a delivery estimate never promises less time than expected (11 shows as \\\"15 min\\\").\",\n    \"args\": \"[11]\",\n    \"alt\": \"export function etaLabel(minutes: number): string {\\n  return `${Math.max(5, Math.ceil(minutes / 5) * 5)} min`;\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "rounded to 5 minutes",
+      "code_reading": "Rounds to the nearest multiple of 5, so the estimate can go down (11 shows as \"10 min\"), with a minimum of 5.",
+      "other_reading": "Rounds up to the next multiple of 5, so a delivery estimate never promises less time than expected (11 shows as \"15 min\").",
+      "args": "[11]",
+      "alt": "export function etaLabel(minutes: number): string {\n  return `${Math.max(5, Math.ceil(minutes / 5) * 5)} min`;\n}",
+      "altFile": "runs/check/eta-label-2/other-1.ts",
+      "original": {
+        "value": "\"10 min\""
+      },
+      "other": {
+        "value": "\"15 min\""
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 12,
+        "failed": 3,
+        "total": 15
+      }
+    }
+  ]
+}

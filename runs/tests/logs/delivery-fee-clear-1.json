@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:57:19.184Z",
+  "case": "delivery-fee-clear",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { deliveryFee } from \"subject\";\n\n```ts\n/**\n * Delivery fee in toman for a trip of `km` kilometres (km >= 0).\n * The first 3 km are free; after that, every started kilometre costs 5,000 toman\n * (so 3.2 km costs 5,000 and 4.5 km costs 10,000).\n */\nexport function deliveryFee(km: number): number {\n  return km <= 3 ? 0 : Math.ceil(km - 3) * 5000;\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { deliveryFee } from \"subject\";\n\ndescribe(\"deliveryFee\", () => {\n  it.each([0, 1, 2.5, 2.999, 3])(\"is free for %s km\", (km) => {\n    expect(deliveryFee(km)).toBe(0);\n  });\n\n  it.each([\n    [3.001, 5_000],\n    [3.2, 5_000],\n    [4, 5_000],\n    [4.001, 10_000],\n    [4.5, 10_000],\n    [5, 10_000],\n    [5.001, 15_000],\n  ])(\"charges for every started kilometre: %s km costs %i toman\", (km, fee) => {\n    expect(deliveryFee(km)).toBe(fee);\n  });\n\n  it(\"handles a long trip\", () => {\n    expect(deliveryFee(103)).toBe(500_000);\n  });\n});\n```",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3059,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 494,
+    "output_tokens_details": {
+      "thinking_tokens": 194
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3059,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 494,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3059,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3059
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

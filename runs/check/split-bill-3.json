@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:25.249Z",
+  "case": "split-bill",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "The comment leaves one thing open: when `total` doesn't divide exactly, it doesn't say which friends pay the leftover toman. \"Evenly, in whole toman\" and \"in the order of the friends\" allow either choice below. This is a gap in the wording more than a phrase with two distinct meanings. I found no other ambiguity that changes the result.\n\n```json\n{\"readings\": [\n  {\n    \"phrase\": \"evenly between `people` friends, in whole toman\",\n    \"code_reading\": \"Shares differ by at most 1 toman, and the leftover toman go one each to the first friends in order.\",\n    \"other_reading\": \"Shares differ by at most 1 toman, and the leftover toman go one each to the last friends in order.\",\n    \"args\": \"[10, 3]\",\n    \"alt\": \"export function splitBill(total: number, people: number): number[] {\\n  const base = Math.floor(total / people);\\n  const extra = total - base * people;\\n  return Array.from({ length: people }, (_, i) => base + (i >= people - extra ? 1 : 0));\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "evenly between `people` friends, in whole toman",
+      "code_reading": "Shares differ by at most 1 toman, and the leftover toman go one each to the first friends in order.",
+      "other_reading": "Shares differ by at most 1 toman, and the leftover toman go one each to the last friends in order.",
+      "args": "[10, 3]",
+      "alt": "export function splitBill(total: number, people: number): number[] {\n  const base = Math.floor(total / people);\n  const extra = total - base * people;\n  return Array.from({ length: people }, (_, i) => base + (i >= people - extra ? 1 : 0));\n}",
+      "altFile": "runs/check/split-bill-3/other-1.ts",
+      "original": {
+        "value": "[4,3,3]"
+      },
+      "other": {
+        "value": "[3,3,4]"
+      },
+      "status": "undecided",
+      "tests": {
+        "loaded": true,
+        "passed": 7,
+        "failed": 0,
+        "total": 7
+      }
+    }
+  ]
+}

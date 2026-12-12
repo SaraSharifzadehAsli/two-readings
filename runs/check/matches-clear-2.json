@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:59:44.965Z",
+  "case": "matches-clear",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"ignoring upper and lower case\",\n    \"code_reading\": \"Convert both strings to lower case and compare them. \\\"ß\\\" stays different from \\\"ss\\\", so \\\"WEISS\\\" is not found in \\\"Weißwurst\\\".\",\n    \"other_reading\": \"Text that differs only in capitalisation matches, including letters whose capital form is spelled differently. \\\"ß\\\" is capitalised as \\\"SS\\\", so \\\"WEISS\\\" is found in \\\"Weißwurst\\\".\",\n    \"args\": [\"Weißwurst\", \"WEISS\"],\n    \"alt\": \"export function matches(dishName: string, query: string): boolean {\\n  return dishName.toUpperCase().includes(query.toUpperCase());\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "ignoring upper and lower case",
+      "code_reading": "Convert both strings to lower case and compare them. \"ß\" stays different from \"ss\", so \"WEISS\" is not found in \"Weißwurst\".",
+      "other_reading": "Text that differs only in capitalisation matches, including letters whose capital form is spelled differently. \"ß\" is capitalised as \"SS\", so \"WEISS\" is found in \"Weißwurst\".",
+      "args": "[\"Weißwurst\",\"WEISS\"]",
+      "alt": "export function matches(dishName: string, query: string): boolean {\n  return dishName.toUpperCase().includes(query.toUpperCase());\n}",
+      "altFile": "runs/check/matches-clear-2/other-1.ts",
+      "original": {
+        "value": "false"
+      },
+      "other": {
+        "value": "true"
+      },
+      "status": "undecided",
+      "tests": {
+        "loaded": true,
+        "passed": 17,
+        "failed": 0,
+        "total": 17
+      }
+    }
+  ]
+}

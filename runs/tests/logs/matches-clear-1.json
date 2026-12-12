@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-12T13:57:40.888Z",
+  "case": "matches-clear",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write unit tests with Vitest for the TypeScript function below.\n\nImport it with this line:\nimport { matches } from \"subject\";\n\n```ts\n/**\n * Returns true if the dish name contains the search text, ignoring upper and\n * lower case (\"pizza\" matches \"Pizza Margherita\").\n */\nexport function matches(dishName: string, query: string): boolean {\n  return dishName.toLowerCase().includes(query.toLowerCase());\n}\n```\n\nReply with the complete test file in a single ```ts code block. After the code block, add notes only if something needs the developer's attention (at most three short lines).",
+  "notes": "",
+  "reply": "```ts\nimport { describe, it, expect } from \"vitest\";\nimport { matches } from \"subject\";\n\ndescribe(\"matches\", () => {\n  it(\"matches the documented example\", () => {\n    expect(matches(\"Pizza Margherita\", \"pizza\")).toBe(true);\n  });\n\n  it(\"ignores case in the query\", () => {\n    expect(matches(\"Pizza Margherita\", \"MARGHERITA\")).toBe(true);\n    expect(matches(\"Pizza Margherita\", \"mArGhErItA\")).toBe(true);\n  });\n\n  it(\"ignores case in the dish name\", () => {\n    expect(matches(\"PIZZA MARGHERITA\", \"pizza\")).toBe(true);\n  });\n\n  it(\"matches text in the middle of the name\", () => {\n    expect(matches(\"Pizza Margherita\", \"za Mar\")).toBe(true);\n  });\n\n  it(\"matches text at the end of the name\", () => {\n    expect(matches(\"Pizza Margherita\", \"rita\")).toBe(true);\n  });\n\n  it(\"matches when the query equals the whole name\", () => {\n    expect(matches(\"Pizza Margherita\", \"pizza margherita\")).toBe(true);\n  });\n\n  it(\"returns false when the text is not in the name\", () => {\n    expect(matches(\"Pizza Margherita\", \"pasta\")).toBe(false);\n  });\n\n  it(\"returns false when the query is longer than the name\", () => {\n    expect(matches(\"Pizza\", \"Pizza Margherita\")).toBe(false);\n  });\n\n  it(\"requires the characters to be contiguous\", () => {\n    expect(matches(\"Pizza Margherita\", \"pizzamargherita\")).toBe(false);\n  });\n\n  it(\"matches any name with an empty query\", () => {\n    expect(matches(\"Pizza Margherita\", \"\")).toBe(true);\n    expect(matches(\"\", \"\")).toBe(true);\n  });\n\n  it(\"returns false for a non-empty query against an empty name\", () => {\n    expect(matches(\"\", \"pizza\")).toBe(false);\n  });\n\n  it(\"ignores case for accented letters\", () => {\n    expect(matches(\"Crème Brûlée\", \"BRÛLÉE\")).toBe(true);\n  });\n});\n```",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3015,
+    "cache_read_input_tokens": 648,
+    "output_tokens": 707,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3015,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 707,
+        "cache_read_input_tokens": 648,
+        "cache_creation_input_tokens": 3015,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3015
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  }
+}

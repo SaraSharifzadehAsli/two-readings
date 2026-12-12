@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:58:14.738Z",
+  "case": "coupon-valid",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [{\"phrase\": \"valid until its expiry date\", \"code_reading\": \"The expiry date is included: the coupon stays valid for the whole of that day and becomes invalid the next day.\", \"other_reading\": \"The expiry date is excluded: the coupon is valid only up to the start of that day, so it can no longer be used on the expiry date itself.\", \"args\": \"[\\\"2026-12-12\\\", \\\"2026-12-12T10:00\\\"]\", \"alt\": \"export function couponValid(expires: string, now: string): boolean {\\n  return now.slice(0, 10) < expires;\\n}\"}]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "valid until its expiry date",
+      "code_reading": "The expiry date is included: the coupon stays valid for the whole of that day and becomes invalid the next day.",
+      "other_reading": "The expiry date is excluded: the coupon is valid only up to the start of that day, so it can no longer be used on the expiry date itself.",
+      "args": "[\"2026-12-12\", \"2026-12-12T10:00\"]",
+      "alt": "export function couponValid(expires: string, now: string): boolean {\n  return now.slice(0, 10) < expires;\n}",
+      "altFile": "runs/check/coupon-valid-1/other-1.ts",
+      "original": {
+        "value": "true"
+      },
+      "other": {
+        "value": "false"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 8,
+        "failed": 4,
+        "total": 12
+      }
+    }
+  ]
+}

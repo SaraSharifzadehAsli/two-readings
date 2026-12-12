@@ -1,0 +1,73 @@
+{
+  "started": "2026-12-12T13:58:36.249Z",
+  "case": "matches",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"contains the search text\",\n    \"code_reading\": \"Containment ignores letter case: both strings are lowercased before the substring check.\",\n    \"other_reading\": \"The dish name must contain the search text exactly as typed, including letter case.\",\n    \"args\": [\"Pizza Margherita\", \"pizza\"],\n    \"alt\": \"export function matches(dishName: string, query: string): boolean {\\n  return dishName.includes(query);\\n}\"\n  },\n  {\n    \"phrase\": \"contains\",\n    \"code_reading\": \"Any substring counts, including a fragment inside a longer word.\",\n    \"other_reading\": \"The search text must appear in the dish name as a whole word or whole sequence of words (still ignoring case).\",\n    \"args\": [\"Pineapple Tart\", \"apple\"],\n    \"alt\": \"export function matches(dishName: string, query: string): boolean {\\n  if (query === \\\"\\\") return true;\\n  const escaped = query.replace(/[.*+?^${}()|[\\\\]\\\\\\\\]/g, \\\"\\\\\\\\$&\\\");\\n  return new RegExp(\\\"(?<![\\\\\\\\p{L}\\\\\\\\p{M}\\\\\\\\p{N}])\\\" + escaped + \\\"(?![\\\\\\\\p{L}\\\\\\\\p{M}\\\\\\\\p{N}])\\\", \\\"iu\\\").test(dishName);\\n}\"\n  },\n  {\n    \"phrase\": \"contains the search text\",\n    \"code_reading\": \"Text is compared by UTF-16 code units, so precomposed and decomposed forms of the same accented letter do not match.\",\n    \"other_reading\": \"Text is compared as the characters a reader sees, so canonically equivalent Unicode forms match (still ignoring case).\",\n    \"args\": [\"Cr\\u00e8me Br\\u00fbl\\u00e9e\", \"cre\\u0300me\"],\n    \"alt\": \"export function matches(dishName: string, query: string): boolean {\\n  const fold = (s: string) => s.normalize(\\\"NFD\\\").toLowerCase();\\n  return fold(dishName).includes(fold(query));\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "contains the search text",
+      "code_reading": "Containment ignores letter case: both strings are lowercased before the substring check.",
+      "other_reading": "The dish name must contain the search text exactly as typed, including letter case.",
+      "args": "[\"Pizza Margherita\",\"pizza\"]",
+      "alt": "export function matches(dishName: string, query: string): boolean {\n  return dishName.includes(query);\n}",
+      "altFile": "runs/check/matches-3/other-1.ts",
+      "original": {
+        "value": "true"
+      },
+      "other": {
+        "value": "false"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 14,
+        "failed": 5,
+        "total": 19
+      }
+    },
+    {
+      "phrase": "contains",
+      "code_reading": "Any substring counts, including a fragment inside a longer word.",
+      "other_reading": "The search text must appear in the dish name as a whole word or whole sequence of words (still ignoring case).",
+      "args": "[\"Pineapple Tart\",\"apple\"]",
+      "alt": "export function matches(dishName: string, query: string): boolean {\n  if (query === \"\") return true;\n  const escaped = query.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");\n  return new RegExp(\"(?<![\\\\p{L}\\\\p{M}\\\\p{N}])\" + escaped + \"(?![\\\\p{L}\\\\p{M}\\\\p{N}])\", \"iu\").test(dishName);\n}",
+      "altFile": "runs/check/matches-3/other-2.ts",
+      "original": {
+        "value": "true"
+      },
+      "other": {
+        "value": "false"
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 17,
+        "failed": 2,
+        "total": 19
+      }
+    },
+    {
+      "phrase": "contains the search text",
+      "code_reading": "Text is compared by UTF-16 code units, so precomposed and decomposed forms of the same accented letter do not match.",
+      "other_reading": "Text is compared as the characters a reader sees, so canonically equivalent Unicode forms match (still ignoring case).",
+      "args": "[\"Crème Brûlée\",\"crème\"]",
+      "alt": "export function matches(dishName: string, query: string): boolean {\n  const fold = (s: string) => s.normalize(\"NFD\").toLowerCase();\n  return fold(dishName).includes(fold(query));\n}",
+      "altFile": "runs/check/matches-3/other-3.ts",
+      "original": {
+        "value": "false"
+      },
+      "other": {
+        "value": "true"
+      },
+      "status": "undecided",
+      "tests": {
+        "loaded": true,
+        "passed": 19,
+        "failed": 0,
+        "total": 19
+      }
+    }
+  ]
+}

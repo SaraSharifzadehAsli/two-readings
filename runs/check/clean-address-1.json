@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-12T13:59:00.449Z",
+  "case": "clean-address",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": [\n  {\n    \"phrase\": \"extra spaces\",\n    \"code_reading\": \"\\\"Spaces\\\" means any whitespace, including line breaks and tabs. Each run of whitespace becomes a single space, so a multi-line address is joined into one line.\",\n    \"other_reading\": \"\\\"Spaces\\\" means only space characters. Surplus spaces are removed, including those at the start or end of each line, but the line breaks the customer typed are part of the address and are kept.\",\n    \"args\": \"[\\\"12  Main Street\\\\nSpringfield\\\"]\",\n    \"alt\": \"export function cleanAddress(address: string): string {\\n  return address\\n    .replace(/ +/g, \\\" \\\")\\n    .replace(/^ | $/gm, \\\"\\\");\\n}\"\n  }\n]}\n```",
+  "parsed": true,
+  "findings": [
+    {
+      "phrase": "extra spaces",
+      "code_reading": "\"Spaces\" means any whitespace, including line breaks and tabs. Each run of whitespace becomes a single space, so a multi-line address is joined into one line.",
+      "other_reading": "\"Spaces\" means only space characters. Surplus spaces are removed, including those at the start or end of each line, but the line breaks the customer typed are part of the address and are kept.",
+      "args": "[\"12  Main Street\\nSpringfield\"]",
+      "alt": "export function cleanAddress(address: string): string {\n  return address\n    .replace(/ +/g, \" \")\n    .replace(/^ | $/gm, \"\");\n}",
+      "altFile": "runs/check/clean-address-1/other-1.ts",
+      "original": {
+        "value": "\"12 Main Street Springfield\""
+      },
+      "other": {
+        "value": "\"12 Main Street\\nSpringfield\""
+      },
+      "status": "decided-by-tests",
+      "tests": {
+        "loaded": true,
+        "passed": 7,
+        "failed": 4,
+        "total": 11
+      }
+    }
+  ]
+}

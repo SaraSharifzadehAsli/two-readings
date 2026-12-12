@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-12T14:03:19.858Z",
+  "case": "prep-minutes",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "each extra item"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"each extra item\"]}\n```"
+}

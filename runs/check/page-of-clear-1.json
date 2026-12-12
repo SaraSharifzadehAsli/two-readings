@@ -1,0 +1,9 @@
+{
+  "started": "2026-12-12T13:59:40.512Z",
+  "case": "page-of-clear",
+  "run": 1,
+  "model": "claude-sonnet-5-5",
+  "raw": "```json\n{\"readings\": []}\n```",
+  "parsed": true,
+  "findings": []
+}

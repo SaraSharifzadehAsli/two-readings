@@ -1,0 +1,22 @@
+{
+  "name": "two-readings",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Finds phrases in a function's doc comment that allow two readings with different results, confirms them by running both readings, and checks whether the tests decide between them.",
+  "scripts": {
+    "test": "vitest run bench/bench.test.ts",
+    "check": "tsx src/cli.ts",
+    "exp:write-tests": "tsx experiment/write-tests.ts",
+    "exp:check": "tsx experiment/run-checker.ts",
+    "exp:score": "tsx experiment/score.ts",
+    "typecheck": "tsc --noEmit",
+    "exp:plain": "tsx experiment/plain-question.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.9"
+  }
+}

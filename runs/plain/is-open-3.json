@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-12T14:02:42.186Z",
+  "case": "is-open",
+  "run": 3,
+  "model": "claude-sonnet-5-5",
+  "ambiguous": true,
+  "phrases": [
+    "open at the given time"
+  ],
+  "reply": "```json\n{\"ambiguous\": true, \"phrases\": [\"open at the given time\"]}\n```"
+}
