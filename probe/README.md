@@ -46,7 +46,7 @@ Full numbers, including the accuracy at every layer: [results.json](results.json
 - A small code model's hidden states hold a signal of whether a comment allows two readings, and a linear probe can read it on new kinds of phrases better than a word-based classifier can. A probe like this is cheap: it needs one forward pass and no generated text, so it could flag comments for review before tests are written.
 - It does not show that the model "knows" a comment is ambiguous, or that it uses this signal when it writes code or tests. A probe shows that the information can be read out, not that the model uses it.
 - The comments were written for this probe; real comments are longer and messier. 240 comments is small, and the intervals are wide.
-- The settling sentences add words such as "itself" or "only" that the ambiguous versions lack. Leaving whole families out limits this, but some of what the probe reads may still be wording rather than meaning; the layer-0 result shows how much.
+- The settling sentences often use words such as "exactly", "counts" or "itself" that the ambiguous versions rarely use. Leaving whole families out limits this, but some of what the probe reads may still be wording rather than meaning; the layer-0 result shows how much.
 - Only 0.5B models were tested.
 
 ## Run it
