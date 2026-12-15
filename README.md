@@ -18,6 +18,10 @@ Model: Claude Sonnet 5.5, three runs per function, each in a new session with no
 - **For 37 of the 45 findings on the benchmark's phrase, the tests already locked in the code's reading.** These are the cases where a person has to confirm what the comment meant. For the other 8, every test passed under both readings.
 - **A plain question did almost as well at noticing.** Asked only "could a careful developer read any phrase in two ways?", the model said yes in 34 of 48 runs on ambiguous comments and in 0 of 24 on clear ones. On these short comments, the checker's gain is not fewer false alarms. It is the concrete input, the two results, and the check of the tests.
 
+## Follow-up: what a small code model holds inside
+
+The notes showed that a model can notice a second reading even when its tests do not. A follow-up in [probe/](probe/) asks whether this shows up inside a model. Linear probes on the hidden states of Qwen2.5-Coder-0.5B (base and instruct) told ambiguous from precise doc comments in 24 families, each tested after training only on the other 23. At the middle layer, accuracy was 0.78 (base) and 0.82 (instruct), against 0.68 for a classifier on the comment's words and about 0.5 with shuffled labels. Most of the signal is already in the token embeddings (0.72 and 0.75), so the model's layers add only a little. Details and limits: [probe/README.md](probe/README.md).
+
 ## An example
 
 ```ts
@@ -127,3 +131,4 @@ Every step skips runs whose output already exists, so the saved results in `runs
 | `runs/tests/` | the 72 test files the model wrote, with full replies in `logs/` |
 | `runs/check/`, `runs/plain/` | checker and baseline replies, and the other versions the checker wrote |
 | `RESULTS.md` | all tables |
+| `probe/` | follow-up: linear probes on a small code model's hidden states (Python) |
